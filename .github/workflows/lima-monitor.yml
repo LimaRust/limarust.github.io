@@ -1,0 +1,36 @@
+# A second watchman, independent of Cloudflare: GitHub looks at the site and the Worker every hour and writes to
+# Discord when one of them does not answer. Lives in the site repository as .github/workflows/lima-monitor.yml.
+# Needs one repository secret: DISCORD_ALERT_WEBHOOK (a webhook of the admin channel).
+name: Lima monitor
+
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+
+permissions:
+  actions: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Keep the schedule alive
+        # GitHub switches schedules off after 60 quiet days in a public repository; enabling it again resets the count.
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/lima-monitor.yml/enable" || true
+
+      - name: Look at the site and the Worker
+        env:
+          WEBHOOK: ${{ secrets.DISCORD_ALERT_WEBHOOK }}
+        run: |
+          down=""
+          curl -fsS --retry 3 --retry-delay 60 --retry-all-errors --max-time 30 -o /dev/null https://limarust.github.io/ || down="сайт limarust.github.io"
+          curl -fsS --retry 3 --retry-delay 60 --retry-all-errors --max-time 30 -o /dev/null https://lima-rust-api.lima-backend.workers.dev/api/status || down="${down:+$down и }сервер сайта в Cloudflare"
+          if [ -z "$down" ]; then echo "all good"; exit 0; fi
+          if [ -n "$WEBHOOK" ]; then
+            curl -fsS --max-time 30 -H "Content-Type: application/json" -d "{\"content\":\"🔴 Lima Rust: не отвечает $down.\"}" "$WEBHOOK"
+          fi
+          exit 1

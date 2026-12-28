@@ -926,7 +926,7 @@ gold(){const P=(LIVE.goldPacks&&LIVE.goldPacks.length?LIVE.goldPacks:[{gold:20,e
 <h3 class="grp">Купить на сайте</h3><div class="grid kits">${P.map(p=>`<div class="card"><h3>${p.gold} ЗЛ</h3><b>${p.eur} €</b><p class="mut">Оплата пока в тестовом режиме: платежи включим позже.</p></div>`).join('')}<div class="card"><h3>Лимонный пропуск</h3><b>на весь сезон</b><p class="mut">Вторая дорожка наград за уровни. В игре стоит 30 ЗЛ. Оплата деньгами откроется позже.</p></div></div></div></section>`},
 tools(){return typeof toolsHtml==='function'?toolsHtml():'<section id="tools"><div class="wrap">'+ttl('Рейды и калькуляторы')+'<p class="mut" style="text-align:center">Загрузка…</p></div></section>'},
 genetics(){return typeof geneticsHtml==='function'?geneticsHtml():'<section id="genetics"><div class="wrap">'+ttl('Генетика')+'<p class="mut" style="text-align:center">Загрузка…</p></div></section>'},
-wishes(){return typeof wishesHtml==='function'?wishesHtml():'<section id="wishes"><div class="wrap">'+ttl('Пожелания')+'<p class="mut" style="text-align:center">Загрузка…</p></div></section>'},
+wishes(){return SEC.setvote()+(typeof wishesHtml==='function'?wishesHtml():'<section id="wishes"><div class="wrap">'+ttl('Пожелания')+'<p class="mut" style="text-align:center">Загрузка…</p></div></section>')},
 updates(){const ar=artRef();if(ar)return `<section id="updates"><div class="wrap"><a class="btn" href="#updates">← Все обновления</a><article class="art" id="artBox"><p class="mut">Загрузка статьи…</p></article></div></section>`;
  return `<section id="updates"><div class="wrap">${ttl('Обновления Rust')}<p class="note" style="margin:-14px 0 24px">Все большие обновления игры с 2023 года из официальных объявлений Facepunch. Новое появляется само.</p><div id="updBox">${updHtml()}</div></div></section>`},
 wiki(){return `<section id="wiki"><div class="wrap">${ttl('Вики: предметы и крафт')}<p class="note" style="margin:-14px 0 24px">Любой предмет игры: из чего крафтится, сколько времени и какой нужен верстак. Данные взяты из самой игры нашего сервера.</p><div class="wkbar"><input id="wkq" type="search" placeholder="Поиск предмета, например: ak, metal, door" autocomplete="off" value="${esc(WK.q)}"><div class="chips" id="wkcats"></div></div><div id="wkBox"><p class="mut" style="text-align:center">Загрузка…</p></div></div></section>`},
@@ -1059,12 +1059,14 @@ document.addEventListener('click',e=>{
 });
 let SETVOTE=null;
 SEC.setvote=()=>{const d=SETVOTE,sum=d?d.options.reduce((a,o)=>a+o.total,0):0;
- const card=(o,n)=>'<button class="btn" onclick="castSetVoteSite('+n+')" style="display:flex;flex-direction:column;align-items:center;gap:10px;padding:18px;height:auto'+(d.myVote===n?';outline:2px solid '+o.color:'')+'"><span style="width:64px;height:64px;border-radius:14px;background:'+o.color+'"></span><b>'+esc(o.name)+'</b><span class="mut">'+o.total+' · '+(sum?Math.round(o.total*100/sum):0)+'%</span>'+(d.myVote===n?'<span class="mut">Ваш голос</span>':'')+'</button>';
- return '<section id="setvote"><div class="wrap">'+ttl('Следующий набор')+'<p class="mut" style="text-align:center">Выберите набор скинов, который добавить. Один голос на аккаунт Steam, новый раунд каждый месяц.</p>'+(!d?'<p class="mut" style="text-align:center">Загрузка…</p>':d.error?'<p class="mut" style="text-align:center">Голосование пока не открыто.</p>':(d.last?'<p style="text-align:center">В прошлом месяце победил набор «'+esc(d.last.name)+'».</p>':'')+'<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px">'+d.options.map((o,n)=>o.won?'':card(o,n)).join('')+'</div>')+'</div></section>'};
+ const card=(o,n)=>'<button class="btn" onclick="castSetVoteSite('+n+')" style="display:flex;flex-direction:column;align-items:center;gap:10px;padding:18px;height:auto'+(d.myVote===n?';outline:2px solid '+o.color:'')+'">'+(o.img?'<span style="display:flex;gap:4px;justify-content:center">'+o.img.map(u=>'<img src="'+esc(u)+'" alt="" loading="lazy" style="width:56px;height:56px;object-fit:cover;border-radius:10px">').join('')+'</span>':'')+'<span style="width:56px;height:8px;border-radius:4px;background:'+o.color+'"></span><b>'+esc(o.name)+'</b><span class="mut">'+o.total+' · '+(sum?Math.round(o.total*100/sum):0)+'%</span>'+(d.myVote===n?'<span class="mut">Ваш голос</span>':'')+'</button>';
+ return '<section id="setvote"><div class="wrap">'+ttl('Следующий набор')+'<p class="mut" style="text-align:center">Выберите набор скинов, который добавить. Один голос на аккаунт Steam, новый раунд каждый месяц.</p>'+(!d?'<p class="mut" style="text-align:center">Загрузка…</p>':d.error?'<p class="mut" style="text-align:center">Голосование пока не открыто.</p>':(d.last?'<p style="text-align:center">В прошлом месяце победил набор «'+esc(d.last.name)+'».</p>':'')+'<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px">'+d.options.map((o,n)=>o.won?'':card(o,n)).join('')+'</div>')+'</div></section>'};
 let SETVOTE_BUSY=false;
-async function loadSetVote(){if(SETVOTE_BUSY)return;SETVOTE_BUSY=true;let next;try{next=await api('/api/setvote')}catch(e){next={error:true}}const ch=JSON.stringify(next)!==JSON.stringify(SETVOTE);SETVOTE=next;SETVOTE_BUSY=false;if(ch&&curPage()==='setvote')renderSite()}
+async function loadSetVote(){if(SETVOTE_BUSY)return;SETVOTE_BUSY=true;let next;try{next=await api('/api/setvote')}catch(e){next={error:true}}const ch=JSON.stringify(next)!==JSON.stringify(SETVOTE);SETVOTE=next;SETVOTE_BUSY=false;if(ch)paintSetVote()}
+// Only the vote block is redrawn, so a half-typed wish above it stays.
+function paintSetVote(){const x=document.getElementById('setvote');if(x)x.outerHTML=SEC.setvote()}
 async function castSetVoteSite(n){if(!ACC){loginM();return}
- try{SETVOTE=await api('/api/setvote/vote',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({option:n})});renderSite();toast('Голос учтён')}
+ try{SETVOTE=await api('/api/setvote/vote',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({option:n})});paintSetVote();toast('Голос учтён')}
  catch(e){toast('Не удалось проголосовать')}}
 function renderSite(){
  if(MODE==='tools'&&!curPage()){location.replace('#wiki');return}
@@ -1072,7 +1074,7 @@ function renderSite(){
  $('#main').innerHTML=(pg?[pg]:HOME_SECTIONS.filter(k=>k==='home'||k==='tiles'||k==='discord'||C.show[k])).map(k=>SEC[k]()).join('');
  if(pg==='wiki'){if(WK.data)wikiDraw();else loadWiki()}
  if(pg==='cabinet')loadSubs();
- if(pg==='setvote')loadSetVote();
+ if(pg==='setvote'||pg==='wishes')loadSetVote();
  $('#main').classList.toggle('pgin',pageKey()!==LASTPG);LASTPG=pageKey();
  if(pg==='updates'&&artRef())loadArticle(artRef());
  $('#bn').innerHTML=wm(C.name);document.title=C.name+(LANG==='en'?' — Rust server: kits, shop, wipes':' — сервер Rust: киты, магазин, вайпы');document.documentElement.lang=LANG;

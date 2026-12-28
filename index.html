@@ -1051,7 +1051,7 @@ document.addEventListener('click',e=>{
  if(b=t.closest('[data-wkitem]')){wikiModal(b.dataset.wkitem);return}
 });
 document.addEventListener('input',e=>{if(e.target.id==='wkq'){WK.q=e.target.value;WK.limit=60;wikiDraw()}});
-addEventListener('hashchange',()=>{if(pageKey()!==SHOWN){renderSite();setTimeout(()=>{const x=document.getElementById(location.hash.slice(1));if(x)x.scrollIntoView();else scrollTo(0,0)},0)}});
+addEventListener('hashchange',()=>{if(pageKey()!==SHOWN){renderSite();setTimeout(()=>{const x=document.getElementById(location.hash.slice(1));if(x&&x.id!=='wishes')x.scrollIntoView();else scrollTo(0,0)},0)}});
 document.addEventListener('click',e=>{
  const g=e.target.closest('[data-fg]');if(g){const k=g.dataset.fg;$$('[data-fg]').forEach(b=>b.classList.toggle('on',b===g));$$('.faq .fg').forEach(d=>{d.style.display=(k==='all'||d.dataset.g===k)?'':'none'});const fq=$('.faq');if(fq)fq.classList.toggle('one',k!=='all');return}
  if(e.target.closest('[data-support]')){e.preventDefault();const b=document.getElementById('lsb');if(b)b.click();return}

@@ -574,12 +574,14 @@ input[type=checkbox]{accent-color:var(--lime);width:17px;height:17px}
 .me{white-space:nowrap;max-width:190px;overflow:hidden;text-overflow:ellipsis}
 </style>
 
+<style>.itab{width:100%;border-collapse:collapse;font-size:14px}.itab th,.itab td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle;white-space:normal!important}.itab th{color:var(--mute);font-size:12px}@media(max-width:560px){.hd .brand-s #bn{display:none}#donbtn{padding:6px 10px!important}.itab{font-size:13px}.itab img{display:none!important}}</style>
 </head>
 <body>
 <noscript><h1>Lima Rust — сервер Rust</h1><p>Сервер Rust с китами, магазином, рулеткой, рангами и расписанием вайпов. Для работы сайта включите JavaScript.</p></noscript>
 <header><div class="wrap hd">
   <a class="brand-s" href="#home" aria-label="Lima Rust"><span id="logo-s"></span><span id="bn">Lima Rust</span></a>
   <nav class="main" id="nav" aria-label="Разделы"><div class="tabs" id="tabs"></div></nav>
+  <a class="btn org sm" id="donbtn" href="#donate" style="display:inline-flex!important;flex:none;margin:0 8px 0 auto">Донат</a>
   <div class="acc" id="acc"></div>
   <button class="burger" id="bg" aria-label="Меню" aria-expanded="false"><span></span><span></span><span></span></button>
 </div></header>
@@ -589,6 +591,7 @@ input[type=checkbox]{accent-color:var(--lime);width:17px;height:17px}
 <div class="ov" id="ov"><div class="md" id="md" role="dialog" aria-modal="true"></div></div>
 <div class="toast" id="toast" role="status"></div>
 
+<script src="shop.js?v=1"></script>
 <script src="consent.js?v=1"></script>
 <script src="promo-link.js?v=1" defer></script>
 <script src="support.js?v=1" defer></script>
@@ -655,9 +658,9 @@ const SVG={dc:'<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColo
  gear:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="7.500" stroke-width="2.200"/><circle cx="12" cy="12" r="10" stroke-width="3.400" stroke-dasharray="2.200 3.400"/><circle cx="12" cy="12" r="2.600" stroke-width="2"/></svg>'};
 /* ===== конфиг ===== */
 const DEFAULT=()=>({
- name:'Lima Rust',region:'EU',rates:'2x',type:'VANILLA + MODS',ip:'lima.rust:28015',mapSize:3500,
+ name:'Lima Rust',region:'EU',rates:'2x',type:'VANILLA + MODS',ip:'lima.rust:28015',mapSize:3050,
  discord:'discord.gg/3u4uZ4x6Tc',telegram:'t.me/LimaRust',youtube:'youtube.com/@LimaRust',tiktok:'tiktok.com/@lima.rust',steam:'steamcommunity.com/groups/LimaRust',pay:'',admins:[{id:'76561198000000001',nick:'Демо-админ'}],players:[{id:'76561198000000002',nick:'Демо-VIP',priv:'VIP',hours:95}],
- promo:{on:true,text:'Донат x2 до воскресенья: двойные золотые лимоны на любой пакет'},
+ promo:{on:false,text:'Донат x2 до воскресенья: двойные золотые лимоны на любой пакет'},
  show:{comp:true,gold:true,news:true,updates:true,wiki:true,tools:true,genetics:true,wishes:true,why:true,ranks:true,map:true,kits:true,wipe:true,blocks:true,rules:true,top:true,donate:true,faq:true},
  wipe:{freq:'weekly',hour:19,thu:true,dev:true,devUntil:'2027-01-25'},
  curMap:{name:'Лимонный остров',seed:777,size:3500,dev:true},
@@ -665,7 +668,7 @@ const DEFAULT=()=>({
  why:[['sulfur','Честный вайп','Вайп по расписанию, без сюрпризов. Карта выбирается голосованием.'],['collage','Свои киты и ранги','Киты после вайпа и ранги за время дают реальные награды.'],['roulette','Рулетка раз в день','Крути рулетку в меню и забирай предметы в инвентарь.']].map(([i,t,d])=>({i,t,d})),
  blocks:[['axe.salvaged','Топор из металлолома',14400],['coffeecan.helmet','Шлем из банки',14400],['hammer.salvaged','Молот из металлолома',14400],['icepick.salvaged','Ледоруб из металлолома',14400],['pistol.prototype17','Прототип 17',14400],['roadsign.jacket','Куртка из знаков',14400],['roadsign.kilt','Килт из знаков',14400],['shotgun.pump','Помповый дробовик',21600],['shotgun.spas12','SPAS-12',21600],['smg.mp5','MP5A4',21600],['workbench2','Верстак 2 уровня',21600],['explosive.satchel','Сумка со взрывчаткой',43200],['grenade.beancan','Бобовая граната',43200],['grenade.f1','Граната Ф1',43200],['rifle.semiauto','Полуавтомат SAR',43200],['smg.2','Кастомный SMG',43200],['smg.thompson','Томпсон',43200],['surveycharge','Разведзаряд',43200],['metal.facemask','Металл-маска',86400],['metal.plate.torso','Бронежилет',86400],['rifle.ak','АК-47',86400],['rifle.ak.ice','Ледяной АК',86400],['rifle.bolt','Болтовка',86400],['rifle.lr300','LR-300',86400],['rifle.m39','M39',86400],['workbench3','Верстак 3 уровня',86400],['ammo.grenadelauncher.he','40мм граната',129600],['ammo.rifle.explosive','Взрывные патроны',129600],['ammo.rocket.basic','Ракета',129600],['ammo.rocket.fire','Зажигательная ракета',129600],['ammo.rocket.hv','Скоростная ракета',129600],['explosive.timed','C4',129600],['multiplegrenadelauncher','Гранатомёт',129600],['rocket.launcher','Ракетница',129600],['heavy.plate.helmet','Тяжёлый шлем',172800],['heavy.plate.jacket','Тяжёлая куртка',172800],['heavy.plate.pants','Тяжёлые штаны',172800],['hmlmg','Тяжёлый пулемёт',172800],['lmg.m249','M249',172800],['rifle.l96','L96',172800]].map(([id,n,s])=>({id,n,s})),
  ranks:[['Новичок',0,'Кит «Старт» со стройкой раз в 12 часов'],['Бывалый',3,'Улучшения базы из металла'],['Лимонад',10,'Быстрый крафт'],['Лайм',25,'Верстак работает на всей территории базы'],['Лимон',50,'Ремонт базы за ресурсы из шкафа, свой цвет ника в чате'],['Старожил',90,'Улучшения базы из HQM и телепорт на 15% быстрее'],['Долгожитель',150,'Готовые наборы скинов (/sets), улучшение скинов базы, ящики в транспорте'],['Ветеран',230,'Телепорт на 30% быстрее'],['Легенда',340,'Обои базы в улучшениях'],['Золотой лимон',500,'Высшее звание и золотой значок в зале славы']].map(([n,h,r])=>({n,h,r})),
- kits:[['Discord','free','Дерево x500, Камень x300, Металл x100, Бинты x5. Нужна привязка Discord',86400,0,'kit-discord'],['Старт','free','Каменный топор, Бинты x3, Яблоки x5',3600,0,'kit-starter'],['Гость','free','Пистолет, Патроны x32, Аптечка',86400,0,'kit-guest'],['Еда','free','Бобы x5, Яблоки x10, Рыба x5, Мясо x5',7200,0,'kit-food'],['Медик','free','Шприцы x5, Бинты x10, Аптечки x2, Антирад x3',14400,0,'kit-medic'],['Ресурсы','free','Дерево x1000, Камень x500, Металл x200, Сера x100',7200,0,'kit-resources'],['Строитель','free','Молоток, Дверь, Металл x2000, Дерево x1000',14400,3600,'kit-builder'],['Оружие','free','Томпсон, Полуавтомат, Патроны x64, Шлем',28800,7200,'kit-weapons'],['Луки','free','Лук, Арбалет, Стрелы x32, Стрелы HV x16',14400,0,'kit-bows'],['Инструменты','free','Кирка, Топор, Молоток, Бензопила',28800,3600,'kit-tools'],['VIP','prem','АК-47, Шлем, Аптечки x5',86400,0,'vip'],['VIP+','prem','АК-47, Бронежилет, Аптечки x10, Патроны x128',86400,0,'vip-plus'],['VIP++','prem','АК-47, Бронежилет, Шлем, Патроны x256',86400,0,'vip-plus-plus'],['MVP','prem','LR-300, Бронежилет, Аптечки x10',86400,0,'mvp'],['MVP+','prem','LR-300, Бронежилет, Шлем, Патроны x256',86400,0,'mvp-plus'],['MVP++','prem','LR-300, Тяжёлая броня, Патроны x512',86400,0,'mvp-plus-plus'],['VIP God','prem','Болтовка, Тяжёлая броня, C4 x2',86400,0,'vip-god'],['VIP God+','prem','Болтовка, Тяжёлая броня, C4 x4',86400,0,'vip-god-plus'],['VIP God++','prem','Болтовка, Ракетница, C4 x8, Хазмат',86400,0,'vip-god-plus-plus']].map(([n,type,items,use,wipe,img])=>({n,type,items,use,wipe,img,on:true})),
+ kits:[['Discord','free','Одежда, дерево x500, камень x300, металл x100, бинты x5. Нужна привязка Discord',86400,0,'kit-discord'],['Старт','free','Одежда, каменные инструменты, шкаф, двери и замки, печь, дерево x1500, камень x800',43200,0,'kit-starter'],['Еда','free','Консервы, яблоки, жареное мясо и рыба, тыквы',3600,0,'kit-food'],['Медик','free','Бинты x5, шприцы x2',3600,0,'kit-medic'],['Инструменты','free','Топор и кирка',21600,0,'kit-tools'],['#LimaRust','free','Деревянная броня, лук и стрелы, дерево x1000, камень x500. За метку в нике',43200,0,'kit-tag'],['VIP','prem','Шлем из банки, куртка из знаков, револьвер, аптечки x2, дерево x3000, камень x2000',86400,0,'vip'],['VIP+','prem','Дорожная куртка, полуавтоматический пистолет, аптечки x2, дерево x4000, камень x3000',86400,0,'vip-plus'],['VIP++','prem','Дорожная броня, полуавтоматический пистолет, дерево x5000, камень x3500, металл x1500',86400,0,'vip-plus-plus'],['MVP','prem','Дорожная броня, полуавтоматический пистолет, скрап x750, дерево x5000, камень x4000',86400,0,'mvp'],['MVP+','prem','Помповый дробовик, дорожная броня, МВК x50, высокие стены x4, дерево x6000',86400,0,'mvp-plus'],['MVP++','prem','Кустарный ПП, дорожная броня, турель, МВК x100, дерево x6000',86400,0,'mvp-plus-plus'],['VIP God','prem','Кустарный ПП, турель, МВК x150, высокие стены x6, дерево x7000',86400,0,'vip-god'],['VIP God+','prem','Томпсон, турели x2, МВК x200, высокие стены x6, дерево x8000',86400,0,'vip-god-plus'],['VIP God++','prem','MP5, турели x2, МВК x250, высокие стены x8, дерево x10000',86400,0,'vip-god-plus-plus']].map(([n,type,items,use,wipe,img])=>({n,type,items,use,wipe,img,on:true})),
  rules:[
   {c:'Общие',r:[['Уважай игроков','Оскорбления, угрозы и травля запрещены.'],['Один аккаунт на человека','Мультиаккаунты для обхода наказаний запрещены.'],['Каждый сам за себя','Помощи и делёжки нет. Передать предмет можно через /trade.'],['Не рекламируй другие серверы','Ссылки и названия чужих серверов запрещены.'],['Следуй указаниям админов','Спорные ситуации решаются в тикете Discord.']]},
   {c:'Команды',r:[['Лимит команды: 5 игроков','Максимум 5 человек на базе и в рейдах.'],['Альянсы разрешены','В альянсе до 3 команд, в каждой не больше 5 человек.'],['Союзы записываются','Союз можно объявить в чате команды.']]},
@@ -679,13 +682,13 @@ const DEFAULT=()=>({
 });
 const MODE=document.documentElement.dataset.mode||'main'; /* main = Lima Rust site, tools = wiki, raids and genetics (tools.html) */
 let C=DEFAULT();
-/* lima_site4: older saved copies (site3) held the previous icon ids, so they are intentionally not reused. */
-try{const s=localStorage.getItem('lima_site4');if(s)C=Object.assign(DEFAULT(),JSON.parse(s))}catch(e){}
+/* lima_site5: older saved copies (site3) held the previous icon ids, so they are intentionally not reused. */
+try{const s=localStorage.getItem('lima_site5');if(s)C=Object.assign(DEFAULT(),JSON.parse(s))}catch(e){}
 /* Saved copies replace whole sub-objects, so fill in any keys added later (e.g. wipe.dev, curMap.dev). */
 const normalizeC=()=>{const d=DEFAULT();if(/^moded|^modded\+?$|^vanilla\+?$/i.test(String(C.type||'').trim()))C.type='VANILLA + MODS';C.wipe=Object.assign({},d.wipe,C.wipe);C.curMap=Object.assign({},d.curMap,C.curMap);C.show=Object.assign({},d.show,C.show);C.extraWipes=C.extraWipes||[];C.events=C.events||[];if(!C.blocks)C.blocks=d.blocks;if(!C.ranks||C.ranks.length<10)C.ranks=d.ranks;
  if(MODE==='tools'){Object.keys(C.show).forEach(k=>C.show[k]=false);C.show.wiki=C.show.tools=C.show.genetics=true}else{C.show.wiki=C.show.tools=C.show.genetics=false}};
 normalizeC();
-const save=()=>{try{localStorage.setItem('lima_site4',JSON.stringify(C))}catch(e){}pushSettings()};
+const save=()=>{try{localStorage.setItem('lima_site5',JSON.stringify(C))}catch(e){}pushSettings()};
 /* ===== API (Cloudflare Worker) ===== */
 /* After deploying the Worker, put its address here, e.g. 'https://lima-rust-api.yourname.workers.dev'. */
 const API_URL='https://lima-rust-api.lima-backend.workers.dev';
@@ -878,7 +881,7 @@ donate(){const perks=d=>(s=>(s.includes(';')?s.split(';'):s.split(',')))(String(
   const hit=hotTag(d);return `<div class="card dc priv${hit?' hot':''}">${hit?`<span class="ptag">${esc(hit)}</span>`:''}<div class="phead">${embImg(d.img)}<div><h3>${esc(d.n)}</h3><div class="pr">${esc(priceOf(d))}<small> / ${LT('мес','mo')}</small></div></div></div><dl class="pst">${ROWS.map(r=>`<div><dt>${LT(r[0],r[1])}</dt><dd>${esc(String(r[2](x)))}</dd></div>`).join('')}</dl><ul class="pft">${feats(x).map(y=>`<li>${esc(y)}</li>`).join('')}</ul><div class="pbtn"><button class="btn org sm" data-buy="${esc(d.n)}">${LT('Купить','Buy')}</button><button class="btn org sm" data-sub="${esc(d.n)}">${LT('Подписка','Subscribe')}</button></div></div>`};
  const GP=(LIVE.goldPacks&&LIVE.goldPacks.length?LIVE.goldPacks:[{gold:20,eur:1.99},{gold:40,eur:3.49},{gold:100,eur:7.99},{gold:220,eur:15.99},{gold:500,eur:32.99},{gold:1100,eur:64.99}]);
  const mcard=m=>`<div class="card dc" style="padding:12px;text-align:center"><h3 style="font-size:15px;margin:0 0 4px">${esc(m.n)}</h3><div class="mut">${m.d>0?m.d+' дн.':'случайный приз'}</div><div class="pr" style="color:#f2c94c">${m.g} ЗЛ</div></div>`;
- return `<section id="donate"><div class="wrap">${ttl('Донат')}${personalHtml()}<div class="card dnote"><b>Привилегии складываются.</b> Бери только нужные. Если показатель совпадает, работает лучший.<br>🍋 <b>Золотые лимоны</b> капают за игру (до 9 в день) или покупаются. Ими можно платить вместо денег.</div>
+ return `<section id="donate"><div class="wrap">${ttl('Донат')}${personalHtml()}<div class="card dnote"><b>Привилегии складываются.</b> Бери только нужные. Если показатель совпадает, работает лучший.<br>🍋 <b>Золотые лимоны</b> капают за игру (до 10 в день) или покупаются. Ими можно платить вместо денег.</div>
  <h3 class="grp">Привилегии за деньги <small>девять независимых частей</small></h3><div class="privgrid">${C.donate.filter(d=>!d.dev).map(mini).join('')}</div>${ownSection()}${C.show.payinfo!==false?payBlock():''}${C.show.mypriv!==false?myPrivBlock():''}${C.show.joininfo?joinBlock():''}${C.show.parentsinfo?parentsBlock():''}
  ${(LIVE.pay&&LIVE.pay.goldSale)?`<h3 class="grp" style="margin-top:34px">Купить золотые лимоны <small>за них золотые киты, привилегии на несколько дней и лимонный кейс в игре</small></h3><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px">${GP.map(p=>`<div class="card dc" style="padding:18px;text-align:center"><div style="font-size:30px;font-weight:800;color:#f2c94c">${p.gold} ЗЛ</div><div class="pr" style="font-size:22px">${p.eur} €</div><a class="btn org sm" href="#gold" style="margin-top:10px">Подробнее</a></div>`).join('')}</div>
  <p class="note">Золотые лимоны можно и заработать игрой, и купить. Оплата деньгами пока в тестовом режиме.</p>`:`<h3 class="grp" style="margin-top:34px">Золотые лимоны <small>монета сервера: зарабатывается игрой</small></h3><div class="card dnote">За деньги золотые лимоны не продаются. Их зарабатывают игрой: около 1 за час активной игры, до 10 в сутки, а ещё за привязку Discord и Telegram, ивенты и пропуск. На лимоны покупаются золотые киты, привилегии на несколько дней и лимонный кейс. <a class="lk" href="#gold">Подробнее</a></div>`}
@@ -941,14 +944,14 @@ faq(){const G=[['all','Все'],['new','Я новичок'],['play','Играю 
 discord(){return `<section id="discord"><div class="wrap">${ttl('Сообщество')}<div style="display:flex;gap:14px;justify-content:center;margin:0 0 22px;flex-wrap:wrap">${[['discord',C.discord,'Discord'],['telegram-channel',C.telegram,'Telegram'],['youtube',C.youtube,'YouTube'],['tiktok',C.tiktok,'TikTok']].map(([i,u,n])=>`<a href="https://${esc(u)}" target="_blank" rel="noopener" title="${n}" aria-label="${n}"><img src="img/social/${i}.png" alt="${n}" width="64" height="64" loading="lazy"></a>`).join('')}</div><div class="card" style="margin:14px 0"><h3>Telegram-бот: тревога о рейде</h3><ul><li>В игре напиши /telegram, бот пришлёт код привязки: отправь ему /link КОД</li><li>Когда базу начнут рейдить, придёт сирена и несколько сообщений, даже если ты не в игре</li><li>Хочешь звонок: один раз нажми Start у @CallMeBot_txtbot и напиши в игре /telegram call @твой_ник. Выключить звонок: /telegram call off, сообщения останутся</li></ul></div><div class="grid two"><div class="card dis"><span style="color:var(--green)">${SVG.dc.replace('width="20" height="20"','width="48" height="48"')}</span><div class="big">${esc(C.discord)}</div><p class="mut" style="margin:0">Новости вайпов, промокоды, поддержка и поиск команды.</p><a class="btn pri" href="https://${esc(C.discord)}" target="_blank" rel="noopener">Открыть Discord</a></div><div class="card dis"><span style="color:var(--orange)">${SVG.tg.replace('width="20" height="20"','width="48" height="48"')}</span><div class="big" style="color:var(--orange)">${esc(C.telegram)}</div><p class="mut" style="margin:0">Анонсы вайпов и акций прямо в Telegram.</p><a class="btn org" href="https://${esc(C.telegram)}" target="_blank" rel="noopener">Открыть Telegram</a></div><div class="card dis"><span style="color:#ff4e45;font-size:44px;line-height:48px">▶</span><div class="big" style="color:#ff4e45">${esc(C.youtube||'youtube.com/@LimaRust')}</div><p class="mut" style="margin:0">Видео сервера: обзоры, клипы и новости.</p><a class="btn" href="https://${esc(C.youtube||'youtube.com/@LimaRust')}" target="_blank" rel="noopener">Открыть YouTube</a></div><div class="card dis"><span style="color:#e8ecd8;font-size:44px;line-height:48px">♪</span><div class="big">${esc(C.tiktok||'tiktok.com/@lima.rust')}</div><p class="mut" style="margin:0">Короткие ролики: фишки, киты, рейды.</p><a class="btn" href="https://${esc(C.tiktok||'tiktok.com/@lima.rust')}" target="_blank" rel="noopener">Открыть TikTok</a></div></div></div></section>`}
 };
 const ORDER=['home','news','updates','cabinet','why','ranks','map','kits','wipe','blocks','rules','top','donate','faq','discord'];
-const NAV=MODE==='tools'?[['wiki','Вики'],['tools','Рейды'],['genetics','Генетика']]:[['home','Главная'],['news','Новости'],['updates','Обновления'],['kits','Киты'],['perks','Возможности'],['faq','Вопросы'],['blocks','Блоки'],['wishes','Пожелания'],['cabinet','Кабинет']];
+const NAV=MODE==='tools'?[['wiki','Вики'],['tools','Рейды'],['genetics','Генетика']]:[['home','Главная'],['info','О сервере'],['news','Новости'],['updates','Обновления'],['kits','Киты'],['perks','Возможности'],['faq','Вопросы'],['blocks','Блоки'],['wishes','Пожелания'],['cabinet','Кабинет']];
 const LT=(ru,en)=>LANG==='en'?en:ru;
 const RSUB=[['Только пришёл на остров','Just arrived on the island'],['Уже освоился','Getting the hang of it'],['Знает, где что лежит','Knows where everything is'],['Свой на сервере','One of us'],['Постоянный игрок','Regular player'],['Старожил острова','Island old-timer'],['Живёт на сервере','Lives on the server'],['Ветеран вайпов','Veteran of many wipes'],['Легенда сервера','Server legend'],['Высшее звание','The highest rank']];
 const RV={t:0,q:''};
-const PAGES=['own','perks','news','updates','wiki','tools','genetics','wishes','cabinet','kits','blocks','gold','comp'];
+const PAGES=['info','donate','own','perks','news','updates','wiki','tools','genetics','wishes','cabinet','kits','blocks','gold','comp'];
 const HOME_SECTIONS=['home','tiles','why','ranks','donate','wipe','map','rules','top','faq','discord'];
 const artRef=()=>{const m=location.hash.slice(1).match(/^updates\/(\d+)\.(\d+)/);return m?{id:m[1],d:+m[2]}:null};
-const curPage=()=>{const h=location.hash.slice(1).split(/[\/?]/)[0];if(MODE!=='tools'&&['wiki','tools','genetics'].includes(h)){location.replace('tools.html#'+location.hash.slice(1));return ''}if(h==='setvote')return h;if(!PAGES.includes(h))return '';if(h==='cabinet')return ACC?h:'';return h==='own'||h==='perks'||C.show[h]?h:''};
+const curPage=()=>{const h=location.hash.slice(1).split(/[\/?]/)[0];if(MODE!=='tools'&&['wiki','tools','genetics'].includes(h)){location.replace('tools.html#'+location.hash.slice(1));return ''}if(h==='setvote')return h;if(!PAGES.includes(h))return '';if(h==='cabinet')return ACC?h:'';return h==='own'||h==='perks'||h==='info'||h==='donate'||C.show[h]?h:''};
 let SHOWN='',LASTPG;
 const pageKey=()=>curPage()+(curPage()==='updates'&&artRef()?'/'+artRef().id:'')+(curPage()==='kits'&&kitRef()?'/'+kitRef():'');
 const UP={year:'all'};
@@ -1060,7 +1063,7 @@ document.addEventListener('click',e=>{
 let SETVOTE=null;
 SEC.setvote=()=>{const d=SETVOTE,sum=d?d.options.reduce((a,o)=>a+o.total,0):0;
  const card=(o,n)=>'<button class="btn" onclick="castSetVoteSite('+n+')" style="display:flex;flex-direction:column;align-items:center;gap:10px;padding:18px;height:auto'+(d.myVote===n?';outline:2px solid '+o.color:'')+'">'+(o.img?'<span style="display:flex;gap:4px;justify-content:center">'+o.img.map(u=>'<img src="'+esc(u)+'" alt="" loading="lazy" style="width:56px;height:56px;object-fit:cover;border-radius:10px">').join('')+'</span>':'')+'<span style="width:56px;height:8px;border-radius:4px;background:'+o.color+'"></span><b>'+esc(o.name)+'</b><span class="mut">'+o.total+' · '+(sum?Math.round(o.total*100/sum):0)+'%</span>'+(d.myVote===n?'<span class="mut">Ваш голос</span>':'')+'</button>';
- return '<section id="setvote"><div class="wrap">'+ttl('Следующий набор')+'<p class="mut" style="text-align:center">Выберите набор скинов, который добавить. Один голос на аккаунт Steam, новый раунд каждый месяц.</p>'+(!d?'<p class="mut" style="text-align:center">Загрузка…</p>':d.error?'<p class="mut" style="text-align:center">Голосование пока не открыто.</p>':(d.last?'<p style="text-align:center">В прошлом месяце победил набор «'+esc(d.last.name)+'».</p>':'')+'<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px">'+d.options.map((o,n)=>o.won?'':card(o,n)).join('')+'</div>')+'</div></section>'};
+ return '<section id="setvote"><div class="wrap">'+ttl('Следующий набор')+'<p class="mut" style="text-align:center">Выберите набор скинов, который добавить. Один голос на аккаунт Steam. Каждый месяц три набора: победитель добавляется, остальные вернутся через несколько месяцев.</p>'+(!d?'<p class="mut" style="text-align:center">Загрузка…</p>':d.error?'<p class="mut" style="text-align:center">Голосование пока не открыто.</p>':(d.last?'<p style="text-align:center">В прошлом месяце победил набор «'+esc(d.last.name)+'».</p>':'')+'<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px">'+d.options.map((o,n)=>o.won?'':card(o,o.id??n)).join('')+'</div>')+'</div></section>'};
 let SETVOTE_BUSY=false;
 async function loadSetVote(){if(SETVOTE_BUSY)return;SETVOTE_BUSY=true;let next;try{next=await api('/api/setvote')}catch(e){next={error:true}}const ch=JSON.stringify(next)!==JSON.stringify(SETVOTE);SETVOTE=next;SETVOTE_BUSY=false;if(ch)paintSetVote()}
 // Only the vote block is redrawn, so a half-typed wish above it stays.
@@ -1071,14 +1074,14 @@ async function castSetVoteSite(n){if(!ACC){loginM();return}
 function renderSite(){
  if(MODE==='tools'&&!curPage()){location.replace('#wiki');return}
  const pg=curPage();SHOWN=pageKey();
- $('#main').innerHTML=(pg?[pg]:HOME_SECTIONS.filter(k=>k==='home'||k==='tiles'||k==='discord'||C.show[k])).map(k=>SEC[k]()).join('');
+ $('#main').innerHTML=pg==='donate'?donHub():(pg?[pg]:HOME_SECTIONS.filter(k=>k==='home'||k==='tiles'||k==='discord'||C.show[k])).map(k=>SEC[k]()).join('');
  if(pg==='wiki'){if(WK.data)wikiDraw();else loadWiki()}
  if(pg==='cabinet')loadSubs();
  if(pg==='setvote'||pg==='wishes')loadSetVote();
  $('#main').classList.toggle('pgin',pageKey()!==LASTPG);LASTPG=pageKey();
  if(pg==='updates'&&artRef())loadArticle(artRef());
  $('#bn').innerHTML=wm(C.name);document.title=C.name+(LANG==='en'?' — Rust server: kits, shop, wipes':' — сервер Rust: киты, магазин, вайпы');document.documentElement.lang=LANG;
- $('#tabs').innerHTML=NAV.filter(([k])=>k==='home'||k==='perks'||(k==='cabinet'?!!ACC:C.show[k])).map(([i,n])=>`<a href="#${i}" data-n="${i}">${n}</a>`).join('')+(MODE==='tools'?'<a href="index.html">← Lima Rust</a>':'');
+ $('#tabs').innerHTML=NAV.filter(([k])=>k==='home'||k==='perks'||k==='info'||(k==='cabinet'?!!ACC:C.show[k])).map(([i,n])=>`<a href="#${i}" data-n="${i}">${n}</a>`).join('')+(MODE==='tools'?'<a href="index.html">← Lima Rust</a>':'');
  if(MODE==='tools')document.title='Lima Rust — вики, рейды и генетика';
  $('#acc').innerHTML=`<select class="lgsel" id="langsel" aria-label="Language">${LANGS.map(x=>`<option value="${x[0]}" ${LANG===x[0]?'selected':''}>${x[1]}</option>`).join('')}</select>`+(ACC?`<span class="me"><i>${ACC.avatar?`<img src="${esc(ACC.avatar)}" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:inherit">`:esc(ACC.nick[0]||'L').toUpperCase()}</i>${esc(ACC.nick)}</span>`:`<button class="btn pri sm" data-login>Войти</button>`)+(isAdmin()?`<button class="ico" data-drawer aria-label="Настройки сайта" title="Настройки сайта">${SVG.gear}</button>`:'');
  footer();
@@ -1232,11 +1235,42 @@ function ownStep(el){const g=LIVE.custom.groups.find(x=>x.id===el.dataset.g);if(
 function perksPage(){const c=LIVE.custom||{},box=(h,b)=>`<div class="card dnote" style="margin-top:14px"><h3 style="margin:0 0 8px">${h}</h3>${b}</div>`;
  const table=(head,rows)=>`<div style="overflow-x:auto"><table class="ftab" style="width:100%"><thead><tr>${head.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
  const free=box('🎮 Бесплатно, за часы игры',table(['Ранг','Часов','Что даёт'],C.ranks.map(r=>[esc(r.n),r.h,esc(r.r)])));
- const lemons=box('🍋 Золотые лимоны',`<div class="mut">Капают за игру (до 9 в день) или покупаются. За них: золотые киты, привилегии и свой набор.</div>`+(c.privGold?table(['Привилегия на 30 дней','ЗЛ'],Object.entries(c.privGold).map(([n,v])=>[esc(n),v])):''));
+ const lemons=box('🍋 Золотые лимоны',`<div class="mut">Капают за игру (до 10 в день) или покупаются. За них: золотые киты, привилегии и свой набор.</div>`+(c.privGold?table(['Привилегия на 30 дней','ЗЛ'],Object.entries(c.privGold).map(([n,v])=>[esc(n),v])):''));
  const own=c.groups?box('🧩 Свой набор',table(['Что можно взять','Варианты'],c.groups.map(g=>[esc(g.title),esc(g.options.map(o=>o.label).join(', '))]))+'<a class="btn org sm" style="margin-top:10px" href="#own">Собрать</a>'):'';
  const paid=box('👑 Привилегии',`<div class="mut">Девять привилегий, складываются друг с другом. Оплата лимонами, картой скоро.</div><a class="btn org sm" style="margin-top:10px" href="#donate">Сравнить</a>`);
  return `<section id="perks"><div class="wrap">${ttl('Все возможности')}${free}${lemons}${paid}${own}</div></section>`}
 SEC.own=ownPage;SEC.perks=perksPage;
+/* "About the server" and the one-stop donate page */
+const jumpTo=id=>{const e=document.getElementById(id);if(e)scrollTo({top:e.getBoundingClientRect().top+scrollY-90,behavior:'smooth'})};
+const chips=list=>`<div style="display:flex;flex-wrap:wrap;gap:10px;margin:0 0 18px">${list.map(([id,t])=>`<button class="btn sm" onclick="jumpTo('${id}')">${t}</button>`).join('')}</div>`;
+const itab=(head,rows)=>`<div style="overflow-x:auto"><table class="itab"><thead><tr>${head.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+function infoPage(){
+ const box=(id,h,b)=>`<div class="card dnote" id="${id}" style="margin-top:14px"><h3 style="margin:0 0 8px">${h}</h3>${b}</div>`;
+ const vs=(icon,name,was,now)=>[`${itemImg(icon).replace('<img ','<img width="34" height="34" style="vertical-align:middle;margin-right:8px" ')}${name}`,was,`<b>${now}</b>`];
+ const rates=itab(['Что добываешь','В обычном Rust','У нас (x2)'],[
+  vs('wood','Большое дерево','1000 дерева','2000 дерева'),vs('wood','Обычное дерево','750 дерева','1500 дерева'),
+  vs('stones','Каменная руда','1000 камня','2000 камня'),vs('metal.ore','Металлическая руда','600 металла','1200 металла'),vs('sulfur.ore','Серная руда','300 серы','600 серы'),
+  vs('bearmeat','Туша медведя','20 мяса, 100 кожи','40 мяса, 200 кожи'),vs('meat.boar','Туша кабана','8 мяса, 40 жира','16 мяса, 80 жира'),
+  vs('cloth','Конопля','10 ткани','20 ткани'),vs('stones','Камень или руда с земли','50','100'),vs('wood','Куча брёвен','1000 дерева','2000 дерева'),
+  vs('furnace','Печи, костры, нефтезавод','обычная скорость','в 2 раза быстрее')]);
+ return `<section id="info"><div class="wrap">${ttl('О сервере')}${chips([['i-rates','⛏ Рейты x2'],['i-play','🎮 Как начать'],['i-world','🗺 Правила игры'],['i-money','🍋 Лимоны']])}
+ ${box('i-rates','⛏ Рейты x2: что изменено',rates+'<div class="mut" style="margin-top:8px">Числа за всю руду, дерево или тушу целиком. Карьер и экскаватор тоже x2. Компонентов в части ящиков больше в 1.5–2 раза.</div>')}
+ ${box('i-play','🎮 Как начать','<ol style="margin:0;padding-left:20px"><li>Открой Rust, нажми F1.</li><li>Напиши <b>connect '+esc(C.ip)+'</b> и нажми Enter.</li><li>В игре напиши в чат <b>/menu</b>: там киты, магазин и награды.</li><li>Прочитай <a href="#rules">правила</a>.</li></ol>')}
+ ${box('i-world','🗺 Правила игры',itab(['Что','Сколько'],[['Карта','3050, своя'],['Игроков на сервере','до 50'],['Человек в команде','до 5'],['Точки дома','2 (больше с привилегией)'],['Сильные предметы','открываются после вайпа: <a href="#blocks">вайп-блоки</a>'],['Вайпы','<a href="#wipe">расписание</a>']]))}
+ ${box('i-money','🍋 Два вида лимонов',itab(['Монета','Как получить','На что'],[['Обычные лимоны','играя на сервере','магазин предметов в игре'],['Золотые лимоны (ЗЛ)','1 за час игры, до 10 в день, или купить','золотые киты, привилегии, свой набор']])+'<a class="btn org sm" style="margin-top:10px" href="#donate">Всё о донате</a>')}
+ </div></section>`}
+function shopCatalog(){
+ if(typeof SHOP==='undefined')return '';
+ const item=([n,id,a,pr])=>`<div class="card" style="padding:8px;text-align:center">${itemImg(id).replace('<img ','<img width="64" height="64" ')}<div style="font-size:13px">${esc(n)}${a>1?' ×'+a:''}</div><b>${pr} 🍋</b></div>`;
+ return `<section id="d-shop"><div class="wrap"><h3 class="grp">Магазин предметов <small>покупается в игре за обычные лимоны: /menu → Магазин</small></h3>${SHOP.map(c=>`<details class="card dnote" style="margin-top:10px"><summary style="cursor:pointer"><b>${esc(c.n)}</b> <span class="mut">${c.i.length}</span></summary><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px;margin-top:10px">${c.i.map(item).join('')}</div></details>`).join('')}<p class="note">После смерти и после вайпа магазин закрыт несколько минут.</p></div></section>`}
+function donHub(){
+ return `<section id="d-top" style="padding-bottom:0"><div class="wrap">${chips([['donate','👑 Привилегии'],['ownblock','🧩 Свой донат'],['d-gold','🍋 Золотые лимоны'],['d-shop','🛒 Магазин предметов'],['d-kits','🎁 Киты']])}</div></section>`
+ +SEC.donate()
+ +`<div id="d-gold">${SEC.gold()}</div>`
+ +`<section id="d-kits"><div class="wrap"><h3 class="grp">Киты <small>наборы предметов</small></h3><div class="card dnote">Бесплатные киты, киты привилегий, припасы из своего доната и киты за золотые лимоны.<br><a class="btn org sm" style="margin-top:10px" href="#kits">Смотреть все киты</a></div></div></section>`
+ +shopCatalog()}
+SEC.info=infoPage;
+
 /* under the privileges: the own set as its own part of the donate page */
 function ownSection(){return `<div class="card dnote" style="margin-top:22px" id="ownblock"><h3 style="margin:0 0 6px">Свой донат</h3><div class="mut">Бери только то, что нужно: дома, телепорт, рулетку, бонус к лимонам, снос построек и другое.</div><a class="btn org" href="#own" style="margin-top:10px">Собрать свой донат</a></div>`}
 const howSteps=()=>'<div class="mut" style="font-size:13px;margin-top:12px"><b>Как оплатить</b><br>1. Войди через Steam.<br>2. Картой: скоро, кнопка пока не работает.<br>3. Или золотыми лимонами: сервер выдаст покупку примерно за минуту.</div>';

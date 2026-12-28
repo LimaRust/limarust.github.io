@@ -1,6 +1,36 @@
 /* English texts for the site. Keys are the Russian originals; the page swaps them at render time when EN is selected.
    Longer keys win over shorter ones, so full sentences can be listed next to single words. */
 const EN={
+/* about + donate hub */
+'О сервере':'About the server',
+'⛏ Рейты x2':'⛏ 2x rates',
+'🎮 Как начать':'🎮 How to start',
+'🗺 Правила игры':'🗺 Game rules',
+'🍋 Лимоны':'🍋 Lemons',
+'⛏ Рейты x2: что изменено':'⛏ 2x rates: what changed',
+'Что добываешь':'What you gather',
+'В обычном Rust':'In vanilla Rust',
+'У нас (x2)':'Here (2x)',
+'Большое дерево':'Large tree',
+'Обычное дерево':'Ordinary tree',
+'Каменная руда':'Stone node',
+'Металлическая руда':'Metal node',
+'Серная руда':'Sulfur node',
+'Туша медведя':'Bear carcass',
+'Туша кабана':'Boar carcass',
+'Конопля':'Hemp',
+'Камень или руда с земли':'Stone or ore picked up',
+'Куча брёвен':'Wood pile',
+'Печи, костры, нефтезавод':'Furnaces, fires, refinery',
+'обычная скорость':'normal speed',
+'в 2 раза быстрее':'2x faster',
+'👑 Привилегии':'👑 Privileges',
+'🧩 Свой донат':'🧩 Your own set',
+'🍋 Золотые лимоны':'🍋 Golden lemons',
+'🛒 Магазин предметов':'🛒 Item shop',
+'🎁 Киты':'🎁 Kits',
+'Смотреть все киты':'See all kits',
+'Всё о донате':'All about donating',
 'Генетика':'Genetics','Растения':'Plants','Животные':'Livestock',
 /* tabs and the home map */
 'Пожелания':'Wishes','Вики':'Wiki','Обновления':'Updates','Куда пойдём?':'Where to?','Бесплатные и премиум':'Free and premium','Награды за время игры':'Rewards for playtime',
@@ -19,7 +49,7 @@ const EN={
 /* hero */
 'Сервер Rust с лимонным настроением: честный вайп, свои киты, ранги за время и рулетка раз в день.':'A Rust server with a lemony mood: fair wipes, custom kits, playtime ranks and a daily roulette.',
 'онлайн из':'online of','до вайпа':'until wipe','размер карты':'map size','игрока в команде':'players per team','В разработке':'In development',
-'АКЦИЯ':'SALE','Донат x2 до воскресенья: двойные лаймы на любое пополнение':'Donate x2 until Sunday: double limes on any top-up',
+'АКЦИЯ':'SALE','Одежда, дерево x500, камень x300, металл x100, бинты x5. Нужна привязка Discord':'Clothes, wood x500, stone x300, metal x100, bandages x5. Discord link required','Одежда, каменные инструменты, шкаф, двери и замки, печь, дерево x1500, камень x800':'Clothes, stone tools, cupboard, doors and locks, furnace, wood x1500, stone x800','Консервы, яблоки, жареное мясо и рыба, тыквы':'Canned food, apples, cooked meat and fish, pumpkins','Бинты x5, шприцы x2':'Bandages x5, syringes x2','Топор и кирка':'Hatchet and pickaxe','Деревянная броня, лук и стрелы, дерево x1000, камень x500. За метку в нике':'Wood armor, bow and arrows, wood x1000, stone x500. For the name tag','Шлем из банки, куртка из знаков, револьвер, аптечки x2, дерево x3000, камень x2000':'Coffee can helmet, road sign jacket, revolver, med kits x2, wood x3000, stone x2000','Дорожная куртка, полуавтоматический пистолет, аптечки x2, дерево x4000, камень x3000':'Road sign jacket, semi-auto pistol, med kits x2, wood x4000, stone x3000','Дорожная броня, полуавтоматический пистолет, дерево x5000, камень x3500, металл x1500':'Road sign armor, semi-auto pistol, wood x5000, stone x3500, metal x1500','Дорожная броня, полуавтоматический пистолет, скрап x750, дерево x5000, камень x4000':'Road sign armor, semi-auto pistol, scrap x750, wood x5000, stone x4000','Помповый дробовик, дорожная броня, МВК x50, высокие стены x4, дерево x6000':'Pump shotgun, road sign armor, HQM x50, high walls x4, wood x6000','Кустарный ПП, дорожная броня, турель, МВК x100, дерево x6000':'Custom SMG, road sign armor, auto turret, HQM x100, wood x6000','Кустарный ПП, турель, МВК x150, высокие стены x6, дерево x7000':'Custom SMG, auto turret, HQM x150, high walls x6, wood x7000','Томпсон, турели x2, МВК x200, высокие стены x6, дерево x8000':'Thompson, auto turrets x2, HQM x200, high walls x6, wood x8000','MP5, турели x2, МВК x250, высокие стены x8, дерево x10000':'MP5, auto turrets x2, HQM x250, high walls x8, wood x10000','Донат x2 до воскресенья: двойные лаймы на любое пополнение':'Donate x2 until Sunday: double limes on any top-up',
 /* why */
 'Зачем играть у нас':'Why play with us','Честный вайп':'Fair wipes','Свои киты и ранги':'Custom kits and ranks','Рулетка раз в день':'Daily roulette',
 'Вайп по расписанию, без сюрпризов. Карта выбирается голосованием.':'Wipes on schedule, no surprises. The map is chosen by vote.',

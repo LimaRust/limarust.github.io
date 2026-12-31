@@ -62,8 +62,7 @@
     queue: ['Сервер полон, а ты заходишь сразу, без очереди.'],
     tickets: ['Твой тикет в Discord получает пометку ⭐ ПРИОРИТЕТ и встаёт первым в списке. Нужен привязанный Discord.'],
     priority: ['Два в одном. Сервер полон, а ты заходишь сразу. Твой тикет в Discord получает пометку ⭐ ПРИОРИТЕТ и стоит первым в списке.'],
-    tagcolor: ['Свой цвет для значка [★] и для ника в чате.'],
-    trunks: ['Тайники для вещей на миникоптере, мотоцикле, лошади и снегоходе.'],
+    tagcolor: ['Свой цвет для значка [★] и для ника в чате. Палитра: выбираешь готовый цвет. Свой код: ставишь любой цвет, например #FF8800.'],
     autolock: ['Поставил код на замок один раз, и следующие замки закрываются этим же кодом. Во время рейда на новую дверь замок ставится сам, если он есть в инвентаре. Союзники по команде открывают твои замки с ключом без ключа. Выключить: /lockcode off'],
     homes: ['Больше точек дома для телепорта (у всех 2). В игре: /sethome имя и /home имя.'],
     tp: ['Короче ожидание перед телепортом и пауза после него.'],
@@ -84,9 +83,8 @@
   const HOW = {
     kit: 'Открой меню сервера, раздел «Киты», вкладка привилегий, и нажми «Получить».',
     tag: 'Ничего нажимать не надо: значок сам появится в чате.',
-    tagcolor: 'Напиши в чат /color, выбери «Тег» или «Ник» и нажми на цвет.',
+    tagcolor: 'Открой меню, раздел «Профиль», и нажми на цвет. Или напиши в чат /color. Со «своим кодом»: /color #FF8800.',
     priority: 'Очередь пропускается сама при входе. Для тикета привяжи Discord в кабинете на сайте и открой тикет на нашем Discord.',
-    trunks: 'Подойди к своему транспорту и открой тайник на нём.',
     homes: 'Встань там, где нужна точка, напиши /sethome дом. Вернуться: /home дом.',
     tp: 'Телепортируйся как обычно, ждать будешь меньше.',
     spin: 'Открой меню, рулетку, и крути, когда пауза прошла.',
@@ -112,7 +110,11 @@
       if (kit) content = `<h4 style="margin:14px 0 6px">${esc(tier)}</h4><div class="oinside">${Object.entries(kit.items).map(([item, n]) => `<span>${itemImg(item)}<small>×${n}</small></span>`).join('')}</div>`;
     }
     if (id === 'outfit' && typeof OWN_CAMO !== 'undefined') content = OWN_CAMO.map((k) => `<h4 style="margin:14px 0 6px;color:${esc(k.color)}">${esc(k.name)}</h4><div class="oinside big">${k.pics.map((url) => `<span><img src="${esc(url)}" alt="" loading="lazy"></span>`).join('')}</div>`).join('');
-    modal(`<div class="oabout">${art(id)}<h3>${esc(g.title)}</h3><p>${text}</p>${HOW[id] ? `<p><b>Как пользоваться:</b> ${HOW[id]}</p>` : ''}</div>${content}
+    if (id === 'tagcolor' || id === 'spin') content = `<img src="img/${id === 'spin' ? 'spin' : 'colors'}.jpg" alt="" loading="lazy" style="width:100%;border-radius:10px;margin-top:12px">`;
+    if (id === 'tagcolor') content += '<div class="ohex" style="margin-top:14px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center">'
+      + '<b style="width:100%">Свой код цвета</b><input type="color" value="#ff8800" aria-label="Цвет"><input type="text" value="#FF8800" maxlength="7" size="9">'
+      + '<button type="button" data-hex="name">На ник</button><button type="button" data-hex="tag">На значок</button><small style="width:100%"></small></div>';
+    modal(`<div class="oabout">${id === 'tagcolor' || id === 'spin' ? '' : art(id)}<h3>${esc(g.title)}</h3><p>${text}</p>${HOW[id] ? `<p><b>Как пользоваться:</b> ${HOW[id]}</p>` : ''}</div>${content}
     ${shot ? `<img src="img/screens/${shot}.jpg" alt="Как это выглядит в игре" loading="lazy" style="width:100%;border-radius:10px;margin-top:12px">` : ''}
     <hr style="border-color:#3a4226">${g.options.map((o) => ownLine(esc(o.label === 'есть' ? g.title : o.label), ownMoney(o.price))).join('')}`);
   }
@@ -139,9 +141,9 @@
   }
 
   // a real game item for every perk group
-  const PICS = {"kit":"largebackpack","tag":"sign.wooden.small","queue":"door.hinged.toptier","tickets":"note","autolock":"lock.code","priority":"door.hinged.toptier","tagcolor":"spraycan","trunks":"stash.small","homes":"sleepingbag","tp":"map","spin":"spinner.wheel","bonus":"supply.signal","stack":"cupboard.tool","demolish":"hammer","turrets":"autoturret","bed":"bed","upgrade":"building.planner","attack":"attackhelicopter","cargo":"scraptransportheli","kits":"smallbackpack","outfit":"hoodie"};
+  const PICS = {"kit":"largebackpack","tag":"sign.wooden.small","queue":"door.hinged.toptier","tickets":"note","autolock":"lock.code","priority":"door.hinged.toptier","tagcolor":"spraycan","homes":"sleepingbag","tp":"map","spin":"spinner.wheel","bonus":"supply.signal","stack":"cupboard.tool","demolish":"hammer","turrets":"autoturret","bed":"bed","upgrade":"building.planner","attack":"attackhelicopter","cargo":"scraptransportheli","kits":"smallbackpack","outfit":"hoodie"};
   // the transport helicopter is shown with a photo from the game, not with its item icon
-  const art = (id) => (id === 'attack' ? '<img class="ocow" src="img/heli-s.jpg" alt="">' : id === 'outfit' ? '<img class="ocow" src="img/outfits-s.jpg" alt="">' : id === 'cargo' ? '<img class="ocow" src="img/cow-s.jpg" alt="">' : PICS[id] ? itemImg(PICS[id]) : ownArt(id));
+  const art = (id) => (id === 'attack' ? '<img class="ocow" src="img/heli-s.jpg" alt="">' : id === 'outfit' ? '<img class="ocow" src="img/outfits-s.jpg" alt="">' : id === 'spin' ? '<img class="ocow" src="img/spin-s.jpg" alt="">' : id === 'tagcolor' ? '<img class="ocow" src="img/colors-s.jpg" alt="">' : id === 'cargo' ? '<img class="ocow" src="img/cow-s.jpg" alt="">' : PICS[id] ? itemImg(PICS[id]) : ownArt(id));
 
   function perkTiles(c) {
     return `<div class="ogrid">${c.groups.map((g) => {
@@ -290,3 +292,20 @@
   SEC.own = page;
   if (location.hash.slice(1).split(/[\/?]/)[0] === 'own') redraw();
 })();
+
+document.addEventListener('input', (e) => {
+  const box = e.target.closest?.('.ohex'); if (!box) return;
+  const [pick, text] = box.querySelectorAll('input');
+  if (e.target === pick) text.value = pick.value.toUpperCase();
+  else if (/^#?[0-9a-f]{6}$/i.test(text.value)) pick.value = '#' + text.value.replace('#', '').toLowerCase();
+});
+document.addEventListener('click', async (e) => {
+  const button = e.target.closest?.('.ohex [data-hex]'); if (!button) return;
+  const box = button.closest('.ohex'), note = box.querySelector('small');
+  note.textContent = 'Отправляю…';
+  try {
+    const r = await api('/api/custom/color', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ mode: button.dataset.hex, hex: box.querySelectorAll('input')[1].value }) });
+    note.textContent = r.ok ? 'Отправлено на сервер. Цвет появится в течение минуты, если у тебя куплен «свой код».'
+      : r.error === 'often' ? 'Слишком часто, попробуй через час.' : 'Проверь код: шесть знаков, например #FF8800.';
+  } catch { note.textContent = 'Сначала войди через Steam.'; }
+});

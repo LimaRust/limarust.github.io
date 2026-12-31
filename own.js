@@ -37,6 +37,7 @@
   .omore{margin-top:2px;border:0;background:none;color:var(--lime);font:600 12px var(--f-ui);text-decoration:underline;cursor:pointer;padding:4px 8px}
   .oown input{width:100%;box-sizing:border-box;padding:7px;text-align:center;border-radius:8px;border:1px solid var(--line);background:var(--panel3);color:var(--fg);font:700 14px var(--f-ui)}
   #ohint span,#ohint small{display:block}
+  .ogrid:not(.items) .ot img.ocow,.oabout img.ocow{width:100%;height:92px;object-fit:cover;border-radius:10px}.oabout img.ocow{height:200px}
   .oabout{text-align:center}.oabout img{width:110px;height:110px}.oinside{display:flex;flex-wrap:wrap;gap:6px}.oinside span{display:flex;flex-direction:column;align-items:center;width:62px;padding:6px 2px;border:1px solid var(--line);border-radius:10px}.oinside img{width:44px;height:44px}`;
   document.head.appendChild(css);
 
@@ -112,7 +113,8 @@
 
   // a real game item for every perk group
   const PICS = {"kit":"largebackpack","tag":"sign.wooden.small","queue":"door.hinged.toptier","tickets":"note","autolock":"lock.code","homes":"sleepingbag","tp":"map","spin":"spinner.wheel","bonus":"supply.signal","stack":"cupboard.tool","demolish":"hammer","turrets":"autoturret","bed":"bed","upgrade":"building.planner","attack":"attackhelicopter","cargo":"scraptransportheli","kits":"smallbackpack","outfit":"hoodie"};
-  const art = (id) => (PICS[id] ? itemImg(PICS[id]) : ownArt(id));
+  // the transport helicopter is shown with a photo from the game, not with its item icon
+  const art = (id) => (id === 'cargo' ? '<img class="ocow" src="img/cow-s.jpg" alt="">' : PICS[id] ? itemImg(PICS[id]) : ownArt(id));
 
   function perkTiles(c) {
     return `<div class="ogrid">${c.groups.map((g) => {

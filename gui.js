@@ -57,8 +57,8 @@
   #home .wrap>p.mut,#tiles .tl small,#why .card p,.rank .rsub,#map .vmon,#map .vmeta .mc:first-child,#map .mapg b+.mut,#discord .dis p{display:none}
   #tiles .tgrid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}#tiles .tl{padding:16px 18px}#why .card{text-align:center}
   .dc.priv:not(.open) .pst>div:nth-child(n+4),.dc.priv:not(.open) .pft{display:none}
-  .ftab,.ftab tbody,.ftab tr,.ftab th,.ftab td{display:block;width:auto!important;text-align:left}
-  .ftab th{cursor:pointer}.ftab th::after{content:" +";color:var(--lime)}.ftab tr.open th::after{content:" −"}.ftab tr:not(.open) td{display:none}
+  #faq .ftab,#faq .ftab tbody,#faq .ftab tr,#faq .ftab th,#faq .ftab td{display:block;width:auto!important;text-align:left}
+  #faq .ftab th{cursor:pointer}#faq .ftab th::after{content:" +";color:var(--lime)}#faq .ftab tr.open th::after{content:" −"}#faq .ftab tr:not(.open) td{display:none}
   #discord .card:not(.open)>ul{display:none}
   #screens .ttl{margin-top:34px}.shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
   .shots figure{margin:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:rgba(0,0,0,.25)}
@@ -133,14 +133,14 @@
       const b = document.createElement('button'); b.type = 'button'; b.className = 'gm'; b.textContent = card.matches('.dc') ? L('Всё, что входит', 'Everything included') : L('Как подключить', 'How to connect');
       card.insertBefore(b, card.querySelector(':scope>.pbtn'));
     });
-    document.querySelectorAll('.ftab th:not([tabindex])').forEach((th) => { th.tabIndex = 0; th.setAttribute('role', 'button'); });
+    document.querySelectorAll('#faq .ftab th:not([tabindex])').forEach((th) => { th.tabIndex = 0; th.setAttribute('role', 'button'); });
   };
   document.addEventListener('click', (e) => {
-    const b = e.target.closest('.gm'), th = e.target.closest('.ftab th');
+    const b = e.target.closest('.gm'), th = e.target.closest('#faq .ftab th');
     if (b) { const card = b.parentElement, on = card.classList.toggle('open'); b.setAttribute('aria-expanded', on); }
     else if (th) th.parentElement.classList.toggle('open');
   });
-  addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches?.('.ftab th')) { e.preventDefault(); e.target.click(); } });
+  addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches?.('#faq .ftab th')) { e.preventDefault(); e.target.click(); } });
 
   // screenshots open large over the page; arrows move between them, Esc closes
   let shots = [], at = 0, box = null;

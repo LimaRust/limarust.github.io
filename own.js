@@ -110,11 +110,11 @@
       if (kit) content = `<h4 style="margin:14px 0 6px">${esc(tier)}</h4><div class="oinside">${Object.entries(kit.items).map(([item, n]) => `<span>${itemImg(item)}<small>×${n}</small></span>`).join('')}</div>`;
     }
     if (id === 'outfit' && typeof OWN_CAMO !== 'undefined') content = OWN_CAMO.map((k) => `<h4 style="margin:14px 0 6px;color:${esc(k.color)}">${esc(k.name)}</h4><div class="oinside big">${k.pics.map((url) => `<span><img src="${esc(url)}" alt="" loading="lazy"></span>`).join('')}</div>`).join('');
-    if (id === 'tagcolor' || id === 'spin') content = `<img src="img/${id === 'spin' ? 'spin' : 'colors'}.jpg" alt="" loading="lazy" style="width:100%;border-radius:10px;margin-top:12px">`;
+    if (id === 'spin') content = `<img src="img/spin.jpg" alt="" loading="lazy" style="width:100%;border-radius:10px;margin-top:12px">`;
     if (id === 'tagcolor') content += '<div class="ohex" style="margin-top:14px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center">'
       + '<b style="width:100%">Свой код цвета</b><input type="color" value="#ff8800" aria-label="Цвет"><input type="text" value="#FF8800" maxlength="7" size="9">'
       + '<button type="button" data-hex="name">На ник</button><button type="button" data-hex="tag">На значок</button><small style="width:100%"></small></div>';
-    modal(`<div class="oabout">${id === 'tagcolor' || id === 'spin' ? '' : art(id)}<h3>${esc(g.title)}</h3><p>${text}</p>${HOW[id] ? `<p><b>Как пользоваться:</b> ${HOW[id]}</p>` : ''}</div>${content}
+    modal(`<div class="oabout">${id === 'spin' ? '' : art(id)}<h3>${esc(g.title)}</h3><p>${text}</p>${HOW[id] ? `<p><b>Как пользоваться:</b> ${HOW[id]}</p>` : ''}</div>${content}
     ${shot ? `<img src="img/screens/${shot}.jpg" alt="Как это выглядит в игре" loading="lazy" style="width:100%;border-radius:10px;margin-top:12px">` : ''}
     <hr style="border-color:#3a4226">${g.options.map((o) => ownLine(esc(o.label === 'есть' ? g.title : o.label), ownMoney(o.price))).join('')}`);
   }
@@ -143,7 +143,7 @@
   // a real game item for every perk group
   const PICS = {"kit":"largebackpack","tag":"sign.wooden.small","queue":"door.hinged.toptier","tickets":"note","autolock":"lock.code","priority":"door.hinged.toptier","tagcolor":"spraycan","homes":"sleepingbag","tp":"map","spin":"spinner.wheel","bonus":"supply.signal","stack":"cupboard.tool","demolish":"hammer","turrets":"autoturret","bed":"bed","upgrade":"building.planner","attack":"attackhelicopter","cargo":"scraptransportheli","kits":"smallbackpack","outfit":"hoodie"};
   // the transport helicopter is shown with a photo from the game, not with its item icon
-  const art = (id) => (id === 'attack' ? '<img class="ocow" src="img/heli-s.jpg" alt="">' : id === 'outfit' ? '<img class="ocow" src="img/outfits-s.jpg" alt="">' : id === 'spin' ? '<img class="ocow" src="img/spin-s.jpg" alt="">' : id === 'tagcolor' ? '<img class="ocow" src="img/colors-s.jpg" alt="">' : id === 'cargo' ? '<img class="ocow" src="img/cow-s.jpg" alt="">' : PICS[id] ? itemImg(PICS[id]) : ownArt(id));
+  const art = (id) => (id === 'attack' ? '<img class="ocow" src="img/heli-s.jpg" alt="">' : id === 'outfit' ? '<img class="ocow" src="img/outfits-s.jpg" alt="">' : id === 'spin' ? '<img class="ocow" src="img/spin-s.jpg" alt="">' : id === 'cargo' ? '<img class="ocow" src="img/cow-s.jpg" alt="">' : PICS[id] ? itemImg(PICS[id]) : ownArt(id));
 
   function perkTiles(c) {
     return `<div class="ogrid">${c.groups.map((g) => {

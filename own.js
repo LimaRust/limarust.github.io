@@ -76,7 +76,7 @@
     attack: ['На твоём ударном вертолёте появляются мешки для вещей.'],
     cargo: ['На твоём грузовом вертолёте («корове») появляются ящики для вещей.'],
     kits: ['Ждать следующего кита нужно меньше.', 'kits'],
-    outfit: ['Готовые сеты скинов: белый, пустынный и зелёный. Пляжный и городской образы в китах бесплатны.'],
+    outfit: ['Все готовые сеты скинов: 10 камуфляжей (белый, лес, пустыня, цифра, арктика, алмаз, разведка, бархан, спецназ, метель) и цветные сеты. Новые сеты добавляются сами. Пляжный и городской образы в китах бесплатны.'],
   };
 
   // what to do in the game once it is bought
@@ -108,7 +108,8 @@
       const tier = (chosenOption || g.options[0]).label.replace('киты ', '');
       content = ['Сет', 'Ресурсы', 'Компоненты'].map((part) => OWN_READY.find((k) => k.name === tier + ' · ' + part)).filter(Boolean).map((kit) => `<h4 style="margin:14px 0 6px">${esc(kit.name)}</h4><div class="oinside">${Object.entries(kit.items).map(([item, n]) => `<span>${itemImg(item)}<small>×${n}</small></span>`).join('')}</div>`).join('');
     }
-    if (id === 'outfit' && typeof OWN_CAMO !== 'undefined') content = OWN_CAMO.map((k) => `<h4 style="margin:14px 0 6px;color:${esc(k.color)}">${esc(k.name)}</h4><div class="oinside big">${k.pics.map((url) => `<span><img src="${esc(url)}" alt="" loading="lazy"></span>`).join('')}</div>`).join('');
+    if (id === 'outfit' && typeof OWN_CAMO !== 'undefined') content = OWN_CAMO.filter((k) => k.pics.length).map((k) => `<h4 style="margin:14px 0 6px;color:${esc(k.color)}">${esc(k.name)}</h4><div class="oinside big">${k.pics.map((url) => `<span><img src="${esc(url)}" alt="" loading="lazy"></span>`).join('')}</div>`).join('')
+      + '<h4 style="margin:14px 0 6px">Цветные сеты</h4><div style="display:flex;flex-wrap:wrap;gap:6px;justify-content:center">' + OWN_CAMO.filter((k) => !k.pics.length).map((k) => `<span style="border:1px solid ${esc(k.color)};border-radius:8px;padding:2px 8px;font-size:12px">${esc(k.name)}</span>`).join('') + '</div>';
     if (id === 'spin') content = `<img src="img/spin.jpg" alt="" loading="lazy" style="width:100%;border-radius:10px;margin-top:12px">`;
     if (id === 'tagcolor') content += '<div class="ohex" style="margin-top:14px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center">'
       + '<b style="width:100%">Свой код цвета</b><input type="color" value="#ff8800" aria-label="Цвет"><input type="text" value="#FF8800" maxlength="7" size="9">'

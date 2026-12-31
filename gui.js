@@ -52,6 +52,10 @@
   #gk ul{list-style:none;margin:0;padding:6px;max-height:46vh;overflow:auto}
   #gk li a{display:flex;gap:12px;padding:10px 12px;border-radius:10px;color:var(--fg);text-decoration:none;font-weight:600}
   #gk li a.sel,#gk li a:hover{background:var(--lime);color:var(--lime-d)}`;
+  css.textContent += `
+  #gk ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:6px;max-height:60vh;padding:10px}
+  #gk li a{flex-direction:column;align-items:center;justify-content:center;gap:4px;height:100%;box-sizing:border-box;padding:10px 4px;text-align:center;font-size:12px;border:1px solid var(--line)}
+  #gk li a span{font-size:22px;line-height:1.1}`;
   // less text: descriptions are hidden, long lists open on a click
   css.textContent += `
   #home .wrap>p.mut,#tiles .tl small,#why .card p,.rank .rsub,#map .vmon,#map .vmeta .mc:first-child,#map .mapg b+.mut,#discord .dis p{display:none}

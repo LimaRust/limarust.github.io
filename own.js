@@ -3,6 +3,15 @@
   const L = (ru, en) => (typeof LANG !== 'undefined' && LANG === 'en' ? en : ru);
   let tab = 'perks', group = 0, sending = false;
   const cart = {};
+  const SLOTS = 6, STORE = 'lima_own_kits';
+  const readSaved = () => { try { const v = JSON.parse(localStorage.getItem(STORE)); return Array.isArray(v) ? v : []; } catch (e) { return []; } };
+  // ready sets by purpose; the server kits come from own-kits.js
+  const BASES = [
+    { name: '🎒 Сет', items: { 'pistol.revolver': 1, 'ammo.pistol': 32, hoodie: 1, pants: 1, 'shoes.boots': 1, 'roadsign.jacket': 1, 'syringe.medical': 5, bandage: 10 } },
+    { name: '🏠 База', items: { wood: 4000, stones: 4000, 'metal.fragments': 1000, 'door.hinged.metal': 1, 'lock.code': 2, 'box.wooden.large': 3, furnace: 1, 'cupboard.tool': 1 } },
+    { name: '🪵 Ресурсы', items: { wood: 4000, stones: 4000, 'metal.fragments': 2000, cloth: 200, lowgradefuel: 200, scrap: 200 } },
+    { name: '⚙️ Компоненты', items: { gears: 5, metalpipe: 5, metalspring: 5, metalblade: 10, roadsigns: 5, sewingkit: 5, tarp: 5, rope: 10 } },
+  ];
 
   const css = document.createElement('style');
   css.textContent = `
@@ -18,53 +27,135 @@
   .ot .pick:focus-visible{outline:2px solid var(--lime);outline-offset:3px;border-radius:8px}
   .ot b{font:700 13px/1.25 var(--f-ui)}.ot small{color:var(--mute);font-size:12px}.ot .pr{font:700 14px var(--f-ui);color:var(--orange)}
   .olv{display:flex;flex-wrap:wrap;gap:4px;justify-content:center}
-  .ot img{width:56px;height:56px}
+  .ot img{width:64px;height:64px}.ogrid:not(.items) .ot img{width:92px;height:92px;filter:drop-shadow(0 6px 10px rgba(0,0,0,.55))}
+  .obase{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;margin:0 0 14px}.obase .lbl{color:var(--mute);font-size:13px}
   .oqty{display:flex;align-items:center;gap:8px;margin-top:auto}.oqty b{min-width:1.4em}
   .oqty button{width:30px;height:30px;border-radius:8px;border:1px solid var(--line);background:var(--panel3);color:var(--fg);font:700 17px var(--f-ui);cursor:pointer}
   .oqty button:disabled{opacity:.35;cursor:default}
-  .obar{position:sticky;bottom:76px;z-index:5;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-top:16px}
+  .obar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-top:16px}
   .omax{flex:1 1 180px;height:8px;border-radius:9px;background:var(--panel3);overflow:hidden}.omax i{display:block;height:100%;background:linear-gradient(90deg,var(--lime),var(--orange))}
-  @media(min-width:1100px){.obar{bottom:12px}}`;
+  .omore{margin-top:2px;border:0;background:none;color:var(--lime);font:600 12px var(--f-ui);text-decoration:underline;cursor:pointer;padding:4px 8px}
+  .oabout{text-align:center}.oabout img{width:110px;height:110px}.oinside{display:flex;flex-wrap:wrap;gap:6px}.oinside span{display:flex;flex-direction:column;align-items:center;width:62px;padding:6px 2px;border:1px solid var(--line);border-radius:10px}.oinside img{width:44px;height:44px}`;
   document.head.appendChild(css);
 
   const rules = () => (LIVE.custom || {}).kit;
   const allItems = () => (rules() ? rules().groups.flatMap((g) => g.items) : []);
   const chosen = () => allItems().filter((i) => cart[i.id]);
   const cost = () => chosen().reduce((sum, i) => sum + i.price * cart[i.id], 0);
+  const guns = () => chosen().filter((i) => i.gun).length;
   const canAdd = (i) => {
     const n = cart[i.id] || 0;
+    if (i.gun && guns() >= rules().maxGuns) return false;
     return n < i.max && cost() + i.price <= rules().maxCost && (n > 0 || chosen().length < rules().maxKinds);
   };
   // the long labels of the catalogue do not fit a small button
   const short = (label) => label.replace(/^(кит|быстрее на|короче на) /, '').replace(/ вместо \d+$/, '');
 
-  // groups without their own drawing in index.html get a picture sign instead of the plain cross
-  const SIGNS = { kit: '🎒', tag: '🏷️', queue: '🚪', tickets: '🎫', autolock: '🔒', attack: '🚁', cargo: '📦' };
-  const art = (id) => (OWN_ART[id] || !SIGNS[id] ? ownArt(id) : `<span aria-hidden="true" style="font-size:34px;line-height:46px">${SIGNS[id]}</span>`);
+  // what each perk does on this server: [text, screenshot from img/screens]
+  const INFO = {
+    kit: ['Три ежедневных кита выбранного уровня: боевой набор, ресурсы и компоненты. Берутся в меню сервера, раздел «Киты». Ниже боевой набор.', 'kits'],
+    tag: ['Значок ★ перед ником в чате, чтобы тебя замечали. Выглядит так: <b style="color:#D4E85A">[★]</b> Ник: всем привет'],
+    queue: ['Сервер полон, а ты заходишь сразу, без очереди.'],
+    tickets: ['Твой тикет в Discord получает пометку ⭐ ПРИОРИТЕТ и встаёт первым в списке. Нужен привязанный Discord.'],
+    autolock: ['Поставил код на замок один раз, и следующие замки закрываются этим же кодом. Во время рейда на новую дверь замок ставится сам, если он есть в инвентаре. Союзники по команде открывают твои замки с ключом без ключа. Выключить: /lockcode off'],
+    homes: ['Больше точек дома для телепорта (у всех 2). В игре: /sethome имя и /home имя.'],
+    tp: ['Короче ожидание перед телепортом и пауза после него.'],
+    spin: ['Бесплатную рулетку можно крутить чаще.'],
+    bonus: ['Лимоны за игру начисляются с выбранным множителем.'],
+    stack: ['В твоём шкафу ресурсы лежат большими стопками: при ×2 в одну ячейку помещается вдвое больше.'],
+    demolish: ['Дольше можно сносить и переделывать свои постройки после установки.'],
+    turrets: ['Столько твоих автотурелей стреляют без электричества.'],
+    bed: ['Кровать и спальник снова готовы для возрождения быстрее.'],
+    upgrade: ['Открываешь свой шкаф, нажимаешь улучшение построек, и ресурсов списывается меньше на 5% или 10%. Пример: вместо 1000 камня уйдёт 900 при скидке 10%.'],
+    attack: ['На твоём ударном вертолёте появляются мешки для вещей.'],
+    cargo: ['На твоём грузовом вертолёте появляются ящики для вещей.'],
+    kits: ['Ждать следующего кита нужно меньше.', 'kits'],
+    outfit: ['Четыре набора одежды в меню китов.'],
+  };
+
+  function about(id) {
+    const g = LIVE.custom.groups.find((x) => x.id === id), [text, shot] = INFO[id] || [''];
+    const chosenOption = g.options.find((o) => o.pkg === ownPicked[id]);
+    let content = '';
+    if (id === 'kit' && typeof OWN_READY !== 'undefined') {
+      const tier = (chosenOption || g.options[0]).label.replace('кит ', '');
+      const kit = OWN_READY.find((k) => k.name === tier + ' · Сет');
+      if (kit) content = `<h4 style="margin:14px 0 6px">${esc(tier)}</h4><div class="oinside">${Object.entries(kit.items).map(([item, n]) => `<span>${itemImg(item)}<small>×${n}</small></span>`).join('')}</div>`;
+    }
+    modal(`<div class="oabout">${art(id)}<h3>${esc(g.title)}</h3><p>${text}</p></div>${content}
+    ${shot ? `<img src="img/screens/${shot}.jpg" alt="Как это выглядит в игре" loading="lazy" style="width:100%;border-radius:10px;margin-top:12px">` : ''}
+    <hr style="border-color:#3a4226">${g.options.map((o) => ownLine(esc(o.label === 'есть' ? g.title : o.label), ownMoney(o.price))).join('')}`);
+  }
+
+  // golden lemons bought together with the set
+  function lemonPacks() {
+    const packs = LIVE.goldPacks || [];
+    if (!packs.length) return '';
+    return `<h3 style="text-align:center;margin:24px 0 10px">🍋 Докупить золотые лимоны</h3><div class="ogrid items">${packs.map((p) => `<div class="ot${ownGold === p.gold ? ' on' : ''}"><button type="button" class="pick" data-own="gold" data-n="${p.gold}" aria-pressed="${ownGold === p.gold}"><img src="img/emblems/coins-${p.gold}.png" alt="" loading="lazy" onerror="this.style.display='none'"><b>${p.gold} ЗЛ</b><span class="pr">${ownMoney(p.eur)}</span></button></div>`).join('')}</div>`;
+  }
+
+  // a real game item for every perk group
+  const PICS = {"kit":"largebackpack","tag":"sign.wooden.small","queue":"door.hinged.toptier","tickets":"note","autolock":"lock.code","homes":"sleepingbag","tp":"map","spin":"spinner.wheel","bonus":"supply.signal","stack":"cupboard.tool","demolish":"hammer","turrets":"autoturret","bed":"bed","upgrade":"building.planner","attack":"attackhelicopter","cargo":"tugboat","kits":"smallbackpack","outfit":"hoodie"};
+  const art = (id) => (PICS[id] ? itemImg(PICS[id]) : ownArt(id));
 
   function perkTiles(c) {
     return `<div class="ogrid">${c.groups.map((g) => {
       const o = g.options.find((x) => x.pkg === ownPicked[g.id]), many = g.options.length > 1;
       return `<div class="ot${o ? ' on' : ''}"><button type="button" class="pick" data-own="toggle" data-g="${esc(g.id)}" aria-pressed="${!!o}">${art(g.id)}<b>${esc(g.title)}</b></button>`
         + (many ? `<div class="olv">${g.options.map((x) => `<button type="button" class="${x === o ? 'on' : ''}" data-own="level" data-g="${esc(g.id)}" data-p="${esc(x.pkg)}">${esc(short(x.label))}</button>`).join('')}</div>` : '')
-        + `<span class="pr" style="margin-top:auto">${o ? ownMoney(o.price) : `<small>от ${ownMoney(g.options[0].price)}</small>`}</span></div>`;
+        + `<span class="pr" style="margin-top:auto">${o ? ownMoney(o.price) : `<small>от ${ownMoney(g.options[0].price)}</small>`}</span><button type="button" class="omore" data-own="about" data-g="${esc(g.id)}">Подробнее</button></div>`;
     }).join('')}</div>
-    <div class="card dnote obar"><b id="ownTotal">${ownTotalText()}</b><select onchange="ownGold=+this.value;ownRefresh()" aria-label="Добавить лимоны"><option value="0">+ лимоны: не нужно</option>${(LIVE.goldPacks || []).map((p) => `<option value="${p.gold}"${ownGold === p.gold ? ' selected' : ''}>+ ${p.gold} ЗЛ · ${ownMoney(p.eur)}</option>`).join('')}</select><button type="button" class="btn org sm" onclick="ownCheckout()">К оплате</button></div>`;
+    ${lemonPacks()}
+    <div class="card dnote obar"><b id="ownTotal">${ownTotalText()}</b><button type="button" class="btn org sm" onclick="ownCheckout()">К оплате</button></div>`;
+  }
+
+  // puts what the builder has from a kit into the cart, within all the limits
+  function load(items) {
+    Object.keys(cart).forEach((k) => delete cart[k]);
+    const known = new Map(allItems().map((i) => [i.id, i]));
+    let skipped = 0;
+    for (const [id, amount] of Object.entries(items)) {
+      const item = known.get(id);
+      if (!item) { skipped++; continue; }
+      let packs = Math.min(item.max, Math.max(1, Math.round(amount / item.amount)));
+      while (packs && !canAdd(item)) packs = 0;
+      for (let n = 0; n < packs && canAdd(item); n++) cart[id] = (cart[id] || 0) + 1;
+      if (!cart[id]) skipped++;
+    }
+    toast(skipped ? `Перенесено. Не вошло вещей: ${skipped}` : 'Перенесено');
+  }
+
+  // six places; the newest goes first and the oldest drops out
+  function save() {
+    const items = Object.fromEntries(chosen().map((i) => [i.id, i.amount * cart[i.id]]));
+    if (!Object.keys(items).length) return;
+    const same = JSON.stringify(items), list = readSaved().filter((k) => JSON.stringify(k.items) !== same);
+    const full = list.length >= SLOTS;
+    list.unshift({ items, cost: cost() });
+    try { localStorage.setItem(STORE, JSON.stringify(list.slice(0, SLOTS))); } catch (e) { return; }
+    toast(full ? 'Сохранено, самый старый кит удалён' : 'Кит сохранён');
+  }
+
+  function bases() {
+    const saved = readSaved();
+    return `<div class="ocats obase"><span class="lbl">Взять за основу:</span>${BASES.map((b, n) => `<button type="button" data-own="base" data-n="${n}">${esc(b.name)}</button>`).join('')}
+    ${typeof OWN_READY !== 'undefined' ? `<select id="oready" aria-label="Из действующих китов"><option value="">Из действующих китов…</option>${OWN_READY.map((k, n) => `<option value="${n}">${esc(k.name)}</option>`).join('')}</select>` : ''}</div>
+    <div class="ocats obase"><span class="lbl">Мои (${saved.length} из ${SLOTS}):</span>${saved.map((k, n) => `<button type="button" data-own="mine" data-n="${n}" title="${esc(Object.keys(k.items).join(', '))}">Кит ${n + 1} · ${Number(k.cost) || 0} ЗЛ</button>`).join('') || '<span class="lbl">пока пусто</span>'}</div>`;
   }
 
   function kitTiles() {
     const r = rules();
     if (!r) return '<p class="mut" style="text-align:center">Свой кит скоро заработает.</p>';
     const total = cost();
-    return `<div class="ocats">${r.groups.map((g, n) => `<button type="button" class="${n === group ? 'on' : ''}" data-own="cat" data-n="${n}">${esc(g.title)}</button>`).join('')}</div>
+    return `${bases()}<div class="ocats">${r.groups.map((g, n) => `<button type="button" class="${n === group ? 'on' : ''}" data-own="cat" data-n="${n}">${esc(g.title)}</button>`).join('')}</div>
     <div class="ogrid items">${r.groups[group].items.map((i) => {
       const n = cart[i.id] || 0;
       return `<div class="ot${n ? ' on' : ''}">${itemImg(i.id)}<b>${esc(i.name)}</b><small>×${i.amount}</small><span class="pr">${i.price} ЗЛ</span>
       <div class="oqty"><button type="button" data-own="less" data-i="${esc(i.id)}" aria-label="Меньше: ${esc(i.name)}"${n ? '' : ' disabled'}>−</button><b>${n}</b><button type="button" data-own="more" data-i="${esc(i.id)}" aria-label="Больше: ${esc(i.name)}"${canAdd(i) ? '' : ' disabled'}>+</button></div></div>`;
     }).join('')}</div>
     <div class="card dnote obar"><b>${total} из ${r.maxCost} ЗЛ · ${chosen().length} из ${r.maxKinds}</b><span class="omax"><i style="width:${Math.min(100, (total / r.maxCost) * 100)}%"></i></span>
-    <button type="button" class="btn sm" data-own="clear"${total ? '' : ' disabled'}>Очистить</button><button type="button" class="btn org sm" data-own="buy"${total ? '' : ' disabled'}>Купить кит</button></div>
-    <p class="mut" style="text-align:center;font-size:13px">Разовый кит, забрать в игре: /mykit. До ${r.perWeek} в неделю. Без оружия и взрывчатки.</p>`;
+    <button type="button" class="btn sm" data-own="clear"${total ? '' : ' disabled'}>Очистить</button><button type="button" class="btn sm" data-own="save"${total ? '' : ' disabled'}>Сохранить</button><button type="button" class="btn org sm" data-own="buy"${total ? '' : ' disabled'}>Купить кит</button></div>
+    <p class="mut" style="text-align:center;font-size:13px">Разовый кит, забрать в игре: /mykit. До ${r.perWeek} в неделю. Один огнестрел в ките (выдаётся через сутки после вайпа), без взрывчатки.</p>`;
   }
 
   function page() {
@@ -89,10 +180,10 @@
   async function pay() {
     if (sending) return;
     sending = true;
-    const why = { gold: 'Не хватает лимонов', waiting: 'Прошлый кит ещё выдаётся', week: 'Лимит китов на эту неделю', cost: 'Кит слишком дорогой', kinds: 'Слишком много разных вещей' };
+    const why = { gold: 'Не хватает лимонов', waiting: 'Прошлый кит ещё выдаётся', week: 'Лимит китов на эту неделю', cost: 'Кит слишком дорогой', kinds: 'Слишком много разных вещей', guns: 'Только один огнестрел в ките' };
     try {
       const r = await api('/api/custom/buy-kit', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ cart: Object.fromEntries(chosen().map((i) => [i.id, cart[i.id]])) }) });
-      if (r.ok) { Object.keys(cart).forEach((k) => delete cart[k]); closeM(); redraw(); toast('Готово. В игре напиши /mykit'); }
+      if (r.ok) { save(); Object.keys(cart).forEach((k) => delete cart[k]); closeM(); redraw(); toast('Готово. В игре напиши /mykit'); }
       else toast(why[r.error] || 'Не получилось');
     } catch (e) { toast('Не получилось, попробуй позже'); }
     sending = false;
@@ -103,8 +194,13 @@
     if (!b) return;
     const d = b.dataset, item = d.i && allItems().find((i) => i.id === d.i);
     if (d.own === 'pay') return pay();
+    if (d.own === 'about') return about(d.g);
     if (d.own === 'buy') return confirmKit();
+    if (d.own === 'save') { save(); return redraw(); }
+    if (d.own === 'base') { load(BASES[d.n].items); return redraw(); }
+    if (d.own === 'mine') { const k = readSaved()[d.n]; if (k) load(k.items); return redraw(); }
     if (d.own === 'tab') tab = d.t;
+    else if (d.own === 'gold') ownGold = ownGold === Number(d.n) ? 0 : Number(d.n);
     else if (d.own === 'cat') group = Number(d.n);
     else if (d.own === 'clear') Object.keys(cart).forEach((k) => delete cart[k]);
     else if (d.own === 'more' && item && canAdd(item)) cart[item.id] = (cart[item.id] || 0) + 1;
@@ -117,6 +213,12 @@
     const key = ['own', 'g', 'p', 'i', 'n', 't'].filter((k) => d[k] !== undefined).map((k) => `[data-${k}="${d[k]}"]`).join('');
     redraw();
     document.querySelector(`#own ${key}`)?.focus({ preventScroll: true });
+  });
+
+  document.addEventListener('change', (e) => {
+    if (e.target.id !== 'oready' || e.target.value === '') return;
+    load(OWN_READY[e.target.value].items);
+    redraw();
   });
 
   SEC.own = page;

@@ -141,7 +141,7 @@
   // a real game item for every perk group
   const PICS = {"kit":"largebackpack","tag":"sign.wooden.small","queue":"door.hinged.toptier","tickets":"note","autolock":"lock.code","priority":"door.hinged.toptier","tagcolor":"spraycan","trunks":"stash.small","homes":"sleepingbag","tp":"map","spin":"spinner.wheel","bonus":"supply.signal","stack":"cupboard.tool","demolish":"hammer","turrets":"autoturret","bed":"bed","upgrade":"building.planner","attack":"attackhelicopter","cargo":"scraptransportheli","kits":"smallbackpack","outfit":"hoodie"};
   // the transport helicopter is shown with a photo from the game, not with its item icon
-  const art = (id) => (id === 'cargo' ? '<img class="ocow" src="img/cow-s.jpg" alt="">' : PICS[id] ? itemImg(PICS[id]) : ownArt(id));
+  const art = (id) => (id === 'attack' ? '<img class="ocow" src="img/heli-s.jpg" alt="">' : id === 'outfit' ? '<img class="ocow" src="img/outfits-s.jpg" alt="">' : id === 'cargo' ? '<img class="ocow" src="img/cow-s.jpg" alt="">' : PICS[id] ? itemImg(PICS[id]) : ownArt(id));
 
   function perkTiles(c) {
     return `<div class="ogrid">${c.groups.map((g) => {

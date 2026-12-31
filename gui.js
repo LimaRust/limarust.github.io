@@ -16,7 +16,7 @@
     ['support', '💬', 'Поддержка', 'Support', false],
   ];
   // only found through the search
-  const MORE = [['ranks', '🎖️', 'Ранги', 'Ranks'], ['rules', '📜', 'Правила', 'Rules'], ['map', '🗺️', 'Карта', 'Map'], ['faq', '❓', 'Вопросы', 'FAQ'], ['perks', '👑', 'Возможности', 'Perks'], ['blocks', '🧱', 'Вайп-блоки', 'Wipe blocks'], ['wishes', '💡', 'Пожелания', 'Wishes'], ['top', '🏆', 'Топ игроков', 'Leaderboard'], ['discord', '🎧', 'Discord', 'Discord'], ['cabinet', '👤', 'Кабинет', 'Account']];
+  const MORE = [['screens', '🖼️', 'Скриншоты', 'Screenshots'], ['ranks', '🎖️', 'Ранги', 'Ranks'], ['rules', '📜', 'Правила', 'Rules'], ['map', '🗺️', 'Карта', 'Map'], ['faq', '❓', 'Вопросы', 'FAQ'], ['perks', '👑', 'Возможности', 'Perks'], ['blocks', '🧱', 'Вайп-блоки', 'Wipe blocks'], ['wishes', '💡', 'Пожелания', 'Wishes'], ['top', '🏆', 'Топ игроков', 'Leaderboard'], ['discord', '🎧', 'Discord', 'Discord'], ['cabinet', '👤', 'Кабинет', 'Account']];
 
   const css = document.createElement('style');
   css.textContent = `
@@ -60,6 +60,14 @@
   .ftab,.ftab tbody,.ftab tr,.ftab th,.ftab td{display:block;width:auto!important;text-align:left}
   .ftab th{cursor:pointer}.ftab th::after{content:" +";color:var(--lime)}.ftab tr.open th::after{content:" −"}.ftab tr:not(.open) td{display:none}
   #discord .card:not(.open)>ul{display:none}
+  #screens .ttl{margin-top:34px}.shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+  .shots figure{margin:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:rgba(0,0,0,.25)}
+  .shots img{display:block;width:100%;height:auto;transition:transform .2s}.shots a:hover img{transform:scale(1.03)}.shots a{display:block;overflow:hidden}
+  .shots figcaption{padding:8px 12px;font:600 14px var(--f-ui)}.shots.plate .big{grid-column:span 2;grid-row:span 3}@media(max-width:600px){.shots.plate .big{grid-column:auto;grid-row:auto}}
+  .tgm{margin:16px auto 0;max-width:420px;padding:14px 18px;border-radius:14px;background:#182533;color:#fff}.tgm b{color:#6ab3f3}.tgm pre{margin:6px 0 0;white-space:pre-wrap;font:15px/1.5 var(--f-ui)}
+  #lbx{position:fixed;inset:0;z-index:10000;background:rgba(5,6,3,.93);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:14px}
+  #lbx img{max-width:100%;max-height:82vh;border-radius:10px}#lbx div{display:flex;gap:10px;align-items:center;color:#fff;font:600 15px var(--f-ui)}
+  #lbx button{background:var(--lime);color:#171a10;border:0;border-radius:8px;padding:8px 16px;font:700 15px var(--f-ui);cursor:pointer}
   .gm{background:none;border:0;padding:6px 0;color:var(--lime);font:600 13px var(--f-ui);cursor:pointer;text-decoration:underline}`;
   document.head.appendChild(css);
 
@@ -133,6 +141,30 @@
     else if (th) th.parentElement.classList.toggle('open');
   });
   addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches?.('.ftab th')) { e.preventDefault(); e.target.click(); } });
+
+  // screenshots open large over the page; arrows move between them, Esc closes
+  let shots = [], at = 0, box = null;
+  const show = (i) => {
+    at = (i + shots.length) % shots.length;
+    box.querySelector('img').src = shots[at].getAttribute('href');
+    box.querySelector('img').alt = box.querySelector('span').textContent = shots[at].querySelector('img').alt;
+  };
+  const hide = () => { if (box) { box.remove(); box = null; } };
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a.shot');
+    if (a) {
+      e.preventDefault(); hide();
+      shots = [...document.querySelectorAll('a.shot')];
+      box = document.createElement('div'); box.id = 'lbx'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true');
+      box.innerHTML = '<img><div><button type="button" data-l="-1" aria-label="prev">‹</button><span></span><button type="button" data-l="1" aria-label="next">›</button><button type="button" data-l="0" aria-label="close">✕</button></div>';
+      document.body.appendChild(box); show(shots.indexOf(a)); box.querySelector('[data-l="0"]').focus();
+    } else if (box && e.target.closest('#lbx')) {
+      const b = e.target.closest('button');
+      if (!b || b.dataset.l === '0') { if (b || e.target === box) hide(); } else show(at + Number(b.dataset.l));
+    }
+  });
+  addEventListener('keydown', (e) => { if (!box) return; if (e.key === 'Escape') hide(); else if (e.key === 'ArrowRight') show(at + 1); else if (e.key === 'ArrowLeft') show(at - 1); });
+  addEventListener('hashchange', hide);
 
   new MutationObserver(() => { emblem(); more(); }).observe(document.body, { childList: true, subtree: true });
   emblem(); more();

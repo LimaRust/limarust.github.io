@@ -61,6 +61,9 @@
     tag: ['Значок ★ перед ником в чате, чтобы тебя замечали. Выглядит так: <b style="color:#D4E85A">[★]</b> Ник: всем привет'],
     queue: ['Сервер полон, а ты заходишь сразу, без очереди.'],
     tickets: ['Твой тикет в Discord получает пометку ⭐ ПРИОРИТЕТ и встаёт первым в списке. Нужен привязанный Discord.'],
+    priority: ['Два в одном. Сервер полон, а ты заходишь сразу. Твой тикет в Discord получает пометку ⭐ ПРИОРИТЕТ и стоит первым в списке.'],
+    tagcolor: ['Свой цвет для значка [★] и для ника в чате.'],
+    trunks: ['Тайники для вещей на миникоптере, мотоцикле, лошади и снегоходе.'],
     autolock: ['Поставил код на замок один раз, и следующие замки закрываются этим же кодом. Во время рейда на новую дверь замок ставится сам, если он есть в инвентаре. Союзники по команде открывают твои замки с ключом без ключа. Выключить: /lockcode off'],
     homes: ['Больше точек дома для телепорта (у всех 2). В игре: /sethome имя и /home имя.'],
     tp: ['Короче ожидание перед телепортом и пауза после него.'],
@@ -74,7 +77,29 @@
     attack: ['На твоём ударном вертолёте появляются мешки для вещей.'],
     cargo: ['На твоём грузовом вертолёте («корове») появляются ящики для вещей.'],
     kits: ['Ждать следующего кита нужно меньше.', 'kits'],
-    outfit: ['Четыре набора одежды в меню китов.'],
+    outfit: ['Готовые сеты скинов: белый, пустынный и зелёный. Пляжный и городской образы в китах бесплатны.'],
+  };
+
+  // what to do in the game once it is bought
+  const HOW = {
+    kit: 'Открой меню сервера, раздел «Киты», вкладка привилегий, и нажми «Получить».',
+    tag: 'Ничего нажимать не надо: значок сам появится в чате.',
+    tagcolor: 'Напиши в чат /color, выбери «Тег» или «Ник» и нажми на цвет.',
+    priority: 'Очередь пропускается сама при входе. Для тикета привяжи Discord в кабинете на сайте и открой тикет на нашем Discord.',
+    trunks: 'Подойди к своему транспорту и открой тайник на нём.',
+    homes: 'Встань там, где нужна точка, напиши /sethome дом. Вернуться: /home дом.',
+    tp: 'Телепортируйся как обычно, ждать будешь меньше.',
+    spin: 'Открой меню, рулетку, и крути, когда пауза прошла.',
+    bonus: 'Просто играй: лимоны начисляются сами.',
+    stack: 'Клади ресурсы в шкаф, который поставил ты.',
+    demolish: 'Возьми киянку, наведи на свою стену и выбери снос.',
+    turrets: 'Поставь турель, заряди оружие и патроны и включи её без провода.',
+    bed: 'После смерти выбирай кровать на экране возрождения.',
+    upgrade: 'Подойди к своему шкафу и нажми улучшение построек.',
+    attack: 'Открой тайник на своём ударном вертолёте.',
+    cargo: 'Открой ящик на своём грузовом вертолёте.',
+    kits: 'Бери киты в меню как обычно, таймер будет короче.',
+    outfit: 'Напиши в чат /sets и нажми нужный сет: скины наденутся на твои вещи.',
   };
 
   function about(id) {
@@ -86,8 +111,8 @@
       const kit = OWN_READY.find((k) => k.name === tier + ' · Сет');
       if (kit) content = `<h4 style="margin:14px 0 6px">${esc(tier)}</h4><div class="oinside">${Object.entries(kit.items).map(([item, n]) => `<span>${itemImg(item)}<small>×${n}</small></span>`).join('')}</div>`;
     }
-    if (id === 'outfit' && typeof OWN_OUTFITS !== 'undefined') content = OWN_OUTFITS.map((k) => `<h4 style="margin:14px 0 6px">${esc(k.name)}</h4><div class="oinside big">${k.items.map((item) => `<span>${itemImg(item)}</span>`).join('')}</div>`).join('');
-    modal(`<div class="oabout">${art(id)}<h3>${esc(g.title)}</h3><p>${text}</p></div>${content}
+    if (id === 'outfit' && typeof OWN_CAMO !== 'undefined') content = OWN_CAMO.map((k) => `<h4 style="margin:14px 0 6px;color:${esc(k.color)}">${esc(k.name)}</h4><div class="oinside big">${k.pics.map((url) => `<span><img src="${esc(url)}" alt="" loading="lazy"></span>`).join('')}</div>`).join('');
+    modal(`<div class="oabout">${art(id)}<h3>${esc(g.title)}</h3><p>${text}</p>${HOW[id] ? `<p><b>Как пользоваться:</b> ${HOW[id]}</p>` : ''}</div>${content}
     ${shot ? `<img src="img/screens/${shot}.jpg" alt="Как это выглядит в игре" loading="lazy" style="width:100%;border-radius:10px;margin-top:12px">` : ''}
     <hr style="border-color:#3a4226">${g.options.map((o) => ownLine(esc(o.label === 'есть' ? g.title : o.label), ownMoney(o.price))).join('')}`);
   }
@@ -114,7 +139,7 @@
   }
 
   // a real game item for every perk group
-  const PICS = {"kit":"largebackpack","tag":"sign.wooden.small","queue":"door.hinged.toptier","tickets":"note","autolock":"lock.code","homes":"sleepingbag","tp":"map","spin":"spinner.wheel","bonus":"supply.signal","stack":"cupboard.tool","demolish":"hammer","turrets":"autoturret","bed":"bed","upgrade":"building.planner","attack":"attackhelicopter","cargo":"scraptransportheli","kits":"smallbackpack","outfit":"hoodie"};
+  const PICS = {"kit":"largebackpack","tag":"sign.wooden.small","queue":"door.hinged.toptier","tickets":"note","autolock":"lock.code","priority":"door.hinged.toptier","tagcolor":"spraycan","trunks":"stash.small","homes":"sleepingbag","tp":"map","spin":"spinner.wheel","bonus":"supply.signal","stack":"cupboard.tool","demolish":"hammer","turrets":"autoturret","bed":"bed","upgrade":"building.planner","attack":"attackhelicopter","cargo":"scraptransportheli","kits":"smallbackpack","outfit":"hoodie"};
   // the transport helicopter is shown with a photo from the game, not with its item icon
   const art = (id) => (id === 'cargo' ? '<img class="ocow" src="img/cow-s.jpg" alt="">' : PICS[id] ? itemImg(PICS[id]) : ownArt(id));
 

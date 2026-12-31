@@ -596,7 +596,7 @@ input[type=checkbox]{accent-color:var(--lime);width:17px;height:17px}
 <script src="promo-link.js?v=1" defer></script>
 <script src="support.js?v=1" defer></script>
 <script src="own-kits.js?v=1" defer></script>
-<script src="own.js?v=3" defer></script>
+<script src="own.js?v=4" defer></script>
 <script src="gui.js?v=7" defer></script>
 <script src="lang-en.js?v=3"></script>
 <script>
@@ -1255,8 +1255,9 @@ const OWN_ART={outfit:['#8fd3ff','<path d="M9 3l-6 4 2 4 2-1v11h10V10l2 1 2-4-6-
  turrets:['#a9bccb','<path d="M4 8h11v5H4zM15 9h6v2h-6M9 13v3M9 16l-4 5M9 16l4 5"/>'],
  upgrade:['#d9d9d9','<path d="M3 21h18M3 15h18M3 21v-6M12 21v-6M21 21v-6M8 15v-4h8v4M12 3v5M9 6l3-3 3 3"/>']};
 const ownArt=id=>{const a=OWN_ART[id]||['#d8e86b','<path d="M12 3v18M3 12h18"/>'];return `<svg viewBox="0 0 24 24" width="46" height="46" fill="none" stroke="${a[0]}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${a[1]}</svg>`};
+function ownLemons(n, packs) { if (!Number.isInteger(n) || n < 10 || n > 5000 || !packs.length) return null; const sorted = [...packs].sort((a, b) => a.gold - b.gold); const base = sorted.filter((p) => p.gold <= n).pop() ?? sorted[0], next = sorted.find((p) => p.gold >= n); const eur = Math.round((n * base.eur * 100) / base.gold) / 100; return { gold: n, eur: next ? Math.min(eur, next.eur) : eur }; }
 function ownQuote(){const c=LIVE.custom;const items=c.groups.map(g=>g.options.find(o=>o.pkg===ownPicked[g.id])).filter(Boolean);
- const full=items.reduce((a,o)=>a+o.price,0),d=c.discounts.find(x=>items.length>=x.from),percent=d?d.percent:0,pack=(LIVE.goldPacks||[]).find(p=>p.gold===ownGold);
+ const full=items.reduce((a,o)=>a+o.price,0),d=c.discounts.find(x=>items.length>=x.from),percent=d?d.percent:0,pack=ownLemons(ownGold,LIVE.goldPacks||[]);
  const perks=items.length?Math.round(full*(100-percent))/100+(c.fee||0):0;
  return {items,percent,pack,full,perks,total:Math.round((perks+(pack?pack.eur:0))*100)/100}}
 function ownPage(){const c=LIVE.custom;

@@ -35,6 +35,8 @@
   .obar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-top:16px}
   .omax{flex:1 1 180px;height:8px;border-radius:9px;background:var(--panel3);overflow:hidden}.omax i{display:block;height:100%;background:linear-gradient(90deg,var(--lime),var(--orange))}
   .omore{margin-top:2px;border:0;background:none;color:var(--lime);font:600 12px var(--f-ui);text-decoration:underline;cursor:pointer;padding:4px 8px}
+  .oown input{width:100%;box-sizing:border-box;padding:7px;text-align:center;border-radius:8px;border:1px solid var(--line);background:var(--panel3);color:var(--fg);font:700 14px var(--f-ui)}
+  #ohint span,#ohint small{display:block}
   .oabout{text-align:center}.oabout img{width:110px;height:110px}.oinside{display:flex;flex-wrap:wrap;gap:6px}.oinside span{display:flex;flex-direction:column;align-items:center;width:62px;padding:6px 2px;border:1px solid var(--line);border-radius:10px}.oinside img{width:44px;height:44px}`;
   document.head.appendChild(css);
 
@@ -68,7 +70,7 @@
     bed: ['Кровать и спальник снова готовы для возрождения быстрее.'],
     upgrade: ['Открываешь свой шкаф, нажимаешь улучшение построек, и ресурсов списывается меньше на 5% или 10%. Пример: вместо 1000 камня уйдёт 900 при скидке 10%.'],
     attack: ['На твоём ударном вертолёте появляются мешки для вещей.'],
-    cargo: ['На твоём грузовом вертолёте появляются ящики для вещей.'],
+    cargo: ['На твоём грузовом вертолёте («корове») появляются ящики для вещей.'],
     kits: ['Ждать следующего кита нужно меньше.', 'kits'],
     outfit: ['Четыре набора одежды в меню китов.'],
   };
@@ -87,15 +89,29 @@
     <hr style="border-color:#3a4226">${g.options.map((o) => ownLine(esc(o.label === 'есть' ? g.title : o.label), ownMoney(o.price))).join('')}`);
   }
 
+  const AMOUNT = 'lima_own_lemons';
+  const lastAmount = () => { try { return localStorage.getItem(AMOUNT) || ''; } catch (e) { return ''; } };
+  function amountHint(n) {
+    const packs = LIVE.goldPacks || [], deal = ownLemons(n, packs);
+    if (!deal) return '<small>от 10 до 5000</small>';
+    const more = packs.find((p) => p.gold > n && p.eur === deal.eur);
+    return `<span class="pr">${ownMoney(deal.eur)}</span>${more ? `<small>столько же стоят ${more.gold} ЗЛ</small>` : ''}`;
+  }
+  function amountTile(packs) {
+    const n = Number(lastAmount()), on = n && ownGold === n && !packs.some((p) => p.gold === n);
+    return `<div class="ot oown${on ? ' on' : ''}"><button type="button" class="pick" data-own="amount" aria-pressed="${!!on}"><img src="img/emblems/coins-220.png" alt=""><b>Своё количество</b></button>
+    <input id="oamount" type="number" inputmode="numeric" min="10" max="5000" placeholder="сколько ЗЛ" value="${esc(lastAmount())}" aria-label="Сколько золотых лимонов"><div id="ohint">${amountHint(n)}</div></div>`;
+  }
+
   // golden lemons bought together with the set
   function lemonPacks() {
     const packs = LIVE.goldPacks || [];
     if (!packs.length) return '';
-    return `<h3 style="text-align:center;margin:24px 0 10px">🍋 Докупить золотые лимоны</h3><div class="ogrid items">${packs.map((p) => `<div class="ot${ownGold === p.gold ? ' on' : ''}"><button type="button" class="pick" data-own="gold" data-n="${p.gold}" aria-pressed="${ownGold === p.gold}"><img src="img/emblems/coins-${p.gold}.png" alt="" loading="lazy" onerror="this.style.display='none'"><b>${p.gold} ЗЛ</b><span class="pr">${ownMoney(p.eur)}</span></button></div>`).join('')}</div>`;
+    return `<h3 style="text-align:center;margin:24px 0 10px">🍋 Докупить золотые лимоны</h3><div class="ogrid items">${packs.map((p) => `<div class="ot${ownGold === p.gold ? ' on' : ''}"><button type="button" class="pick" data-own="gold" data-n="${p.gold}" aria-pressed="${ownGold === p.gold}"><img src="img/emblems/coins-${p.gold}.png" alt="" loading="lazy" onerror="this.style.display='none'"><b>${p.gold} ЗЛ</b><span class="pr">${ownMoney(p.eur)}</span></button></div>`).join('')}${amountTile(packs)}</div>`;
   }
 
   // a real game item for every perk group
-  const PICS = {"kit":"largebackpack","tag":"sign.wooden.small","queue":"door.hinged.toptier","tickets":"note","autolock":"lock.code","homes":"sleepingbag","tp":"map","spin":"spinner.wheel","bonus":"supply.signal","stack":"cupboard.tool","demolish":"hammer","turrets":"autoturret","bed":"bed","upgrade":"building.planner","attack":"attackhelicopter","cargo":"tugboat","kits":"smallbackpack","outfit":"hoodie"};
+  const PICS = {"kit":"largebackpack","tag":"sign.wooden.small","queue":"door.hinged.toptier","tickets":"note","autolock":"lock.code","homes":"sleepingbag","tp":"map","spin":"spinner.wheel","bonus":"supply.signal","stack":"cupboard.tool","demolish":"hammer","turrets":"autoturret","bed":"bed","upgrade":"building.planner","attack":"attackhelicopter","cargo":"scraptransportheli","kits":"smallbackpack","outfit":"hoodie"};
   const art = (id) => (PICS[id] ? itemImg(PICS[id]) : ownArt(id));
 
   function perkTiles(c) {
@@ -201,6 +217,11 @@
     if (d.own === 'mine') { const k = readSaved()[d.n]; if (k) load(k.items); return redraw(); }
     if (d.own === 'tab') tab = d.t;
     else if (d.own === 'gold') ownGold = ownGold === Number(d.n) ? 0 : Number(d.n);
+    else if (d.own === 'amount') {
+      const n = Number(lastAmount());
+      if (!ownLemons(n, LIVE.goldPacks || [])) return document.getElementById('oamount').focus();
+      ownGold = ownGold === n ? 0 : n;
+    }
     else if (d.own === 'cat') group = Number(d.n);
     else if (d.own === 'clear') Object.keys(cart).forEach((k) => delete cart[k]);
     else if (d.own === 'more' && item && canAdd(item)) cart[item.id] = (cart[item.id] || 0) + 1;
@@ -213,6 +234,22 @@
     const key = ['own', 'g', 'p', 'i', 'n', 't'].filter((k) => d[k] !== undefined).map((k) => `[data-${k}="${d[k]}"]`).join('');
     redraw();
     document.querySelector(`#own ${key}`)?.focus({ preventScroll: true });
+  });
+
+  // the price follows the typing; the tiles are not drawn again, so the field keeps the cursor
+  document.addEventListener('input', (e) => {
+    if (e.target.id !== 'oamount') return;
+    const n = Number(e.target.value), valid = !!ownLemons(n, LIVE.goldPacks || []);
+    try { localStorage.setItem(AMOUNT, e.target.value); } catch (err) { /* private window */ }
+    ownGold = valid ? n : 0;
+    document.getElementById('ohint').innerHTML = amountHint(n);
+    document.querySelectorAll('#own [data-own="gold"]').forEach((b) => {
+      const same = Number(b.dataset.n) === ownGold;
+      b.setAttribute('aria-pressed', same);
+      b.parentElement.classList.toggle('on', same);
+    });
+    e.target.parentElement.classList.toggle('on', valid);
+    ownRefresh();
   });
 
   document.addEventListener('change', (e) => {

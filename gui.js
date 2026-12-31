@@ -16,7 +16,7 @@
     ['support', '💬', 'Поддержка', 'Support', false],
   ];
   // only found through the search
-  const MORE = [['rules', '📜', 'Правила', 'Rules'], ['map', '🗺️', 'Карта', 'Map'], ['faq', '❓', 'Вопросы', 'FAQ'], ['perks', '👑', 'Возможности', 'Perks'], ['blocks', '🧱', 'Вайп-блоки', 'Wipe blocks'], ['wishes', '💡', 'Пожелания', 'Wishes'], ['top', '🏆', 'Топ игроков', 'Leaderboard'], ['discord', '🎧', 'Discord', 'Discord'], ['cabinet', '👤', 'Кабинет', 'Account']];
+  const MORE = [['ranks', '🎖️', 'Ранги', 'Ranks'], ['rules', '📜', 'Правила', 'Rules'], ['map', '🗺️', 'Карта', 'Map'], ['faq', '❓', 'Вопросы', 'FAQ'], ['perks', '👑', 'Возможности', 'Perks'], ['blocks', '🧱', 'Вайп-блоки', 'Wipe blocks'], ['wishes', '💡', 'Пожелания', 'Wishes'], ['top', '🏆', 'Топ игроков', 'Leaderboard'], ['discord', '🎧', 'Discord', 'Discord'], ['cabinet', '👤', 'Кабинет', 'Account']];
 
   const css = document.createElement('style');
   css.textContent = `
@@ -52,6 +52,15 @@
   #gk ul{list-style:none;margin:0;padding:6px;max-height:46vh;overflow:auto}
   #gk li a{display:flex;gap:12px;padding:10px 12px;border-radius:10px;color:var(--fg);text-decoration:none;font-weight:600}
   #gk li a.sel,#gk li a:hover{background:var(--lime);color:var(--lime-d)}`;
+  // less text: descriptions are hidden, long lists open on a click
+  css.textContent += `
+  #home .wrap>p.mut,#tiles .tl small,#why .card p,.rank .rsub,#map .vmon,#map .vmeta .mc:first-child,#map .mapg b+.mut,#discord .dis p{display:none}
+  #tiles .tgrid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}#tiles .tl{padding:16px 18px}#why .card{text-align:center}
+  .dc.priv:not(.open) .pst>div:nth-child(n+4),.dc.priv:not(.open) .pft{display:none}
+  .ftab,.ftab tbody,.ftab tr,.ftab th,.ftab td{display:block;width:auto!important;text-align:left}
+  .ftab th{cursor:pointer}.ftab th::after{content:" +";color:var(--lime)}.ftab tr.open th::after{content:" −"}.ftab tr:not(.open) td{display:none}
+  #discord .card:not(.open)>ul{display:none}
+  .gm{background:none;border:0;padding:6px 0;color:var(--lime);font:600 13px var(--f-ui);cursor:pointer;text-decoration:underline}`;
   document.head.appendChild(css);
 
   const bar = document.createElement('div'); bar.id = 'gp';
@@ -109,8 +118,24 @@
     if (size > 60) img.style.margin = '0 auto';
     svg.replaceWith(img);
   });
-  new MutationObserver(emblem).observe(document.body, { childList: true, subtree: true });
-  emblem();
+  // a "more" button for the privilege cards and the Telegram card, and questions that open on a click
+  const more = () => {
+    document.querySelectorAll('.dc.priv, #discord .card').forEach((card) => {
+      if (card.querySelector(':scope>.gm') || !card.querySelector('.pst, :scope>ul')) return;
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'gm'; b.textContent = card.matches('.dc') ? L('Всё, что входит', 'Everything included') : L('Как подключить', 'How to connect');
+      card.insertBefore(b, card.querySelector(':scope>.pbtn'));
+    });
+    document.querySelectorAll('.ftab th:not([tabindex])').forEach((th) => { th.tabIndex = 0; th.setAttribute('role', 'button'); });
+  };
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('.gm'), th = e.target.closest('.ftab th');
+    if (b) { const card = b.parentElement, on = card.classList.toggle('open'); b.setAttribute('aria-expanded', on); }
+    else if (th) th.parentElement.classList.toggle('open');
+  });
+  addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches?.('.ftab th')) { e.preventDefault(); e.target.click(); } });
+
+  new MutationObserver(() => { emblem(); more(); }).observe(document.body, { childList: true, subtree: true });
+  emblem(); more();
 
   addEventListener('hashchange', () => { draw(); close(); });
   document.addEventListener('change', (e) => { if (e.target.id === 'langsel') setTimeout(draw, 0); });

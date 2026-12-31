@@ -53,11 +53,11 @@
     return n < i.max && cost() + i.price <= rules().maxCost && (n > 0 || chosen().length < rules().maxKinds);
   };
   // the long labels of the catalogue do not fit a small button
-  const short = (label) => label.replace(/^(кит|быстрее на|короче на) /, '').replace(/ вместо \d+$/, '');
+  const short = (label) => label.replace(/^(киты|кит|быстрее на|короче на) /, '').replace(/ вместо \d+$/, '');
 
   // what each perk does on this server: [text, screenshot from img/screens]
   const INFO = {
-    kit: ['Три ежедневных кита выбранного уровня: боевой набор, ресурсы и компоненты. Берутся в меню сервера, раздел «Киты». Ниже боевой набор.', 'kits'],
+    kit: ['Три ежедневных кита выбранного уровня: боевой набор, ресурсы и компоненты. Действуют месяц, каждый берётся раз в день в меню сервера, раздел «Киты». Через месяц можно взять снова.', 'kits'],
     tag: ['Значок ★ перед ником в чате, чтобы тебя замечали. Выглядит так: <b style="color:#D4E85A">[★]</b> Ник: всем привет'],
     queue: ['Сервер полон, а ты заходишь сразу, без очереди.'],
     tickets: ['Твой тикет в Discord получает пометку ⭐ ПРИОРИТЕТ и встаёт первым в списке. Нужен привязанный Discord.'],
@@ -105,9 +105,8 @@
     const chosenOption = g.options.find((o) => o.pkg === ownPicked[id]);
     let content = '';
     if (id === 'kit' && typeof OWN_READY !== 'undefined') {
-      const tier = (chosenOption || g.options[0]).label.replace('кит ', '');
-      const kit = OWN_READY.find((k) => k.name === tier + ' · Сет');
-      if (kit) content = `<h4 style="margin:14px 0 6px">${esc(tier)}</h4><div class="oinside">${Object.entries(kit.items).map(([item, n]) => `<span>${itemImg(item)}<small>×${n}</small></span>`).join('')}</div>`;
+      const tier = (chosenOption || g.options[0]).label.replace('киты ', '');
+      content = ['Сет', 'Ресурсы', 'Компоненты'].map((part) => OWN_READY.find((k) => k.name === tier + ' · ' + part)).filter(Boolean).map((kit) => `<h4 style="margin:14px 0 6px">${esc(kit.name)}</h4><div class="oinside">${Object.entries(kit.items).map(([item, n]) => `<span>${itemImg(item)}<small>×${n}</small></span>`).join('')}</div>`).join('');
     }
     if (id === 'outfit' && typeof OWN_CAMO !== 'undefined') content = OWN_CAMO.map((k) => `<h4 style="margin:14px 0 6px;color:${esc(k.color)}">${esc(k.name)}</h4><div class="oinside big">${k.pics.map((url) => `<span><img src="${esc(url)}" alt="" loading="lazy"></span>`).join('')}</div>`).join('');
     if (id === 'spin') content = `<img src="img/spin.jpg" alt="" loading="lazy" style="width:100%;border-radius:10px;margin-top:12px">`;

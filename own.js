@@ -38,6 +38,7 @@
   .oown input{width:100%;box-sizing:border-box;padding:7px;text-align:center;border-radius:8px;border:1px solid var(--line);background:var(--panel3);color:var(--fg);font:700 14px var(--f-ui)}
   #ohint span,#ohint small{display:block}
   .ogrid:not(.items) .ot img.ocow,.oabout img.ocow{width:100%;height:92px;object-fit:cover;border-radius:10px}.oabout img.ocow{height:200px}
+  .oinside.big{justify-content:center}.oinside.big span{width:84px}.oinside.big img{width:72px;height:72px}
   .oabout{text-align:center}.oabout img{width:110px;height:110px}.oinside{display:flex;flex-wrap:wrap;gap:6px}.oinside span{display:flex;flex-direction:column;align-items:center;width:62px;padding:6px 2px;border:1px solid var(--line);border-radius:10px}.oinside img{width:44px;height:44px}`;
   document.head.appendChild(css);
 
@@ -85,6 +86,7 @@
       const kit = OWN_READY.find((k) => k.name === tier + ' · Сет');
       if (kit) content = `<h4 style="margin:14px 0 6px">${esc(tier)}</h4><div class="oinside">${Object.entries(kit.items).map(([item, n]) => `<span>${itemImg(item)}<small>×${n}</small></span>`).join('')}</div>`;
     }
+    if (id === 'outfit' && typeof OWN_OUTFITS !== 'undefined') content = OWN_OUTFITS.map((k) => `<h4 style="margin:14px 0 6px">${esc(k.name)}</h4><div class="oinside big">${k.items.map((item) => `<span>${itemImg(item)}</span>`).join('')}</div>`).join('');
     modal(`<div class="oabout">${art(id)}<h3>${esc(g.title)}</h3><p>${text}</p></div>${content}
     ${shot ? `<img src="img/screens/${shot}.jpg" alt="Как это выглядит в игре" loading="lazy" style="width:100%;border-radius:10px;margin-top:12px">` : ''}
     <hr style="border-color:#3a4226">${g.options.map((o) => ownLine(esc(o.label === 'есть' ? g.title : o.label), ownMoney(o.price))).join('')}`);
